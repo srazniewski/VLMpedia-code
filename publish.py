@@ -6,21 +6,31 @@ import tempfile
 import time
 import urllib.request
 
-def publish(site,stats,chunk_mib=96):
+def publish(site,stats,chunk_mib=16):
     site=Path(site).resolve()
     git=['git','-c','safe.directory='+str(site).replace('\\','/'),'-C',str(site)]
     def command(parts,raw=False):
         result=subprocess.run(parts,capture_output=True)
         if result.returncode:raise RuntimeError(result.stderr.decode('utf-8',errors='replace')[-2000:])
         return result.stdout if raw else result.stdout.decode('utf-8',errors='replace').strip()
-    def push():
-        command(git+['-c','http.sslBackend=openssl','push','origin','main'])
+    current=command(git+['branch','--show-current'])
+    if current.startswith('preload/vlmpedia-'):
+        branch=current
+    else:
+        branch='preload/vlmpedia-'+str(int(time.time()))
+        command(git+['switch','-c',branch])
+    def push(ref=None):
+        command(git+['-c','http.sslBackend=openssl','-c','http.version=HTTP/1.1',
+                     '-c','http.postBuffer=268435456','push','origin','HEAD:refs/heads/'+(ref or branch)])
     # A previous invocation may have committed a batch but timed out pushing it.
     head=command(git+['rev-parse','HEAD'])
-    remote=command(git+['-c','http.sslBackend=openssl','ls-remote','origin','refs/heads/main']).split()[0]
-    if head!=remote:
+    remote=command(git+['-c','http.sslBackend=openssl','ls-remote','origin','refs/heads/'+branch]).split()
+    if remote and head!=remote[0]:
         print('Resuming unpublished commit '+head[:8],flush=True);push()
-    paths=command(git+['ls-files','-z','--modified','--others','--exclude-standard','--','images'],raw=True).decode('utf-8').split('\0')
+    if not remote:
+        base=command(git+['-c','http.sslBackend=openssl','ls-remote','origin','refs/heads/main']).split()[0]
+        if head!=base:print('Resuming first pending preload commit',flush=True);push()
+    paths=command(git+['ls-files','-z','--modified','--others','--exclude-standard','--','images','assets','data','scripts','README.md','.nojekyll'],raw=True).decode('utf-8').split('\0')
     paths=list(dict.fromkeys(p for p in paths if p))
     batches=[];batch=[];size=0
     for path in sorted(paths):
@@ -34,13 +44,14 @@ def publish(site,stats,chunk_mib=96):
             pathfile=Path(f.name);f.write(b'\0'.join(p.encode('utf-8') for p in batch)+b'\0')
         try:command(git+['add','--pathspec-from-file='+str(pathfile),'--pathspec-file-nul'])
         finally:pathfile.unlink()
-        command(git+['commit','-m',f'Preload canonical infographic assets: batch {i}/{len(batches)}'])
-        print(f'Uploading image batch {i}/{len(batches)} ({len(batch)} files)',flush=True)
-        push();print(f'Uploaded image batch {i}/{len(batches)}',flush=True)
-    command(git+['add','assets','data','scripts','README.md','.nojekyll'])
-    dirty=subprocess.run(git+['diff','--cached','--quiet']).returncode
-    if dirty:command(git+['commit','-m',f'Publish canonical VLMpedia catalog: {stats["images"]} infographics'])
-    push();sha=command(git+['rev-parse','HEAD']);print('PUSHED FINAL CATALOG '+sha,flush=True)
+        command(git+['commit','-m',f'Preload VLMpedia collection: batch {i}/{len(batches)}'])
+        print(f'Uploading batch {i}/{len(batches)} ({len(batch)} files)',flush=True)
+        push();print(f'Uploaded batch {i}/{len(batches)}',flush=True)
+    # All objects are now on the non-publishing branch. Updating main transfers
+    # no large payload and triggers just one Pages build, avoiding build quotas.
+    push('main');sha=command(git+['rev-parse','HEAD'])
+    command(git+['branch','-f','main',sha]);command(git+['switch','main'])
+    print('PUSHED FINAL CATALOG '+sha,flush=True)
     triggered=False
     for i in range(150):
         build=json.loads(command(['gh','api','repos/srazniewski/VLMpedia/pages/builds/latest']))

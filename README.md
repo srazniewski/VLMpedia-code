@@ -83,10 +83,10 @@ elicitation, final export/checks, and optional GitHub Pages publication:
 python pipeline.py --data /path/to/data --site /path/to/VLMpedia --run-id unique-allocation-name --budget 130 --target 10000 --workers 32 --publish
 ```
 
-`--publish` preloads changed images in pushes of at most 96 MiB of assets, then
-publishes the catalog and checks the native GitHub Pages build. This avoids a
-single oversized HTTP upload and leaves the previous catalog usable until the
-assets are present. It requires authenticated `git` and `gh`, with write access
+`--publish` uploads changes in pushes of at most 16 MiB on a preload branch,
+then fast-forwards main and checks the native GitHub Pages build. This avoids
+oversized HTTP uploads and repeated Pages builds, and leaves the previous
+website usable until the complete collection is present. It requires authenticated `git` and `gh`, with write access
 to that repository. Stage logs, budget, timing, and progress remain in
 `DATA/runs/RUN_ID`. The website has a practical 1 GB hosting limit. No raw image
 archive or OCR model weights are pushed to either repository.
