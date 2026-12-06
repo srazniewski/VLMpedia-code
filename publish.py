@@ -20,8 +20,20 @@ def publish(site,stats,chunk_mib=16):
         branch='preload/vlmpedia-'+str(int(time.time()))
         command(git+['switch','-c',branch])
     def push(ref=None):
-        command(git+['-c','http.sslBackend=openssl','-c','http.version=HTTP/1.1',
-                     '-c','http.postBuffer=268435456','push','origin','HEAD:refs/heads/'+(ref or branch)])
+        target=ref or branch
+        for attempt in range(4):
+            try:
+                command(git+['-c','http.sslBackend=openssl','-c','http.version=HTTP/1.1',
+                             '-c','http.postBuffer=268435456','push','origin','HEAD:refs/heads/'+target])
+                return
+            except RuntimeError as error:
+                # Git pushes are idempotent. Verify the remote before retrying
+                # a lost response; this never repeats a model/API request.
+                remote=command(git+['-c','http.sslBackend=openssl','ls-remote','origin','refs/heads/'+target]).split()
+                if remote and remote[0]==command(git+['rev-parse','HEAD']):return
+                if attempt==3 or not any(s in str(error) for s in ('408','502','503','curl 56','unexpected disconnect')):raise
+                print('Retrying transient Git upload failure, attempt '+str(attempt+2),flush=True)
+                time.sleep(10)
     # A previous invocation may have committed a batch but timed out pushing it.
     head=command(git+['rev-parse','HEAD'])
     remote=command(git+['-c','http.sslBackend=openssl','ls-remote','origin','refs/heads/'+branch]).split()
