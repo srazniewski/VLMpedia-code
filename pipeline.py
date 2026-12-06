@@ -68,27 +68,9 @@ def main(args):
                    'note':'OCR partly overlaps elicitation. Raw PNGs include retained archived duplicates. Frontier labels do not appear on the map.'}
     save(site/'data/run-summary.json',public_report);save(report_path,report)
     if args.publish:
+        from publish import publish
         start=time.time()
-        git=['git','-c','safe.directory='+str(site).replace('\\','/'),'-C',str(site)]
-        def command(parts):
-            result=subprocess.run(parts,capture_output=True,text=True,encoding='utf-8',errors='replace')
-            if result.returncode:raise RuntimeError(result.stderr[-2000:])
-            return result.stdout.strip()
-        command(git+['add','assets','data','images','scripts','README.md','.nojekyll'])
-        dirty=subprocess.run(git+['diff','--cached','--quiet']).returncode
-        if dirty:command(git+['commit','-m','Publish canonical VLMpedia collection: '+str(catalog['stats']['images'])+' infographics'])
-        command(git+['-c','http.sslBackend=openssl','push'])
-        sha=command(git+['rev-parse','HEAD']);print('PUSHED '+sha,flush=True)
-        for i in range(120):
-            build=json.loads(command(['gh','api','repos/srazniewski/VLMpedia/pages/builds/latest']))
-            if build.get('commit')==sha and build.get('status')=='built':break
-            if build.get('commit')==sha and build.get('status')=='errored':raise RuntimeError('Pages build failed')
-            time.sleep(5)
-        else:raise RuntimeError('Pages build monitoring timed out')
-        url='https://srazniewski.github.io/VLMpedia/'
-        with urllib.request.urlopen(url+'data/catalog.json?revision='+sha,timeout=120) as r:live=json.load(r)
-        if live['stats']!=catalog['stats']:raise RuntimeError('Live catalog differs from local catalog')
-        report['publication']={'commit':sha,'url':url,'wall_seconds':time.time()-start,'verified':True}
+        report['publication']={**publish(site,catalog['stats']),'wall_seconds':time.time()-start}
     report['complete']=True;report['finished_utc']=now();report['wall_seconds']=time.time()-report['started_epoch']
     save(report_path,report);print('PIPELINE COMPLETE '+json.dumps({'stats':report['stats'],'filesizes_bytes':sizes,'wall_seconds':report['wall_seconds']}),flush=True)
 
