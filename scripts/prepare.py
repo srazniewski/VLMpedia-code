@@ -54,7 +54,7 @@ def images(n):
     return p.exists()
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:has_images=dict(zip([n['id'] for n in nodes],pool.map(images,nodes)))
 image_manifest.write_text(json.dumps({'profile':IMAGE_PROFILE}),encoding='utf-8')
-catalog=[];hotspots=0;with_boxes=0
+catalog=[];hotspots=0;with_boxes=0;statement_count=0
 for n in nodes:
     ident=n['id'];has_image=has_images[ident];ocr=HERE/'.cache/ocr'/(ident+'.json')
     data=json.loads(ocr.read_text(encoding='utf-8')) if ocr.exists() else {}
@@ -64,10 +64,12 @@ for n in nodes:
     record={'id':ident,'name':n['name'],'depth':n['depth'],'status':n['status'],'hasImage':has_image,'unknown':n.get('unknown_subject',False),'parent':n.get('first_parent'),'geo':geos[ident]}
     catalog.append(record)
     sentences=n.get('assertions') or assertions[ident]
+    statement_count+=len(sentences)
     literal=n.get('literal_text') or '\n'.join(line['text'] for line in data.get('lines',[]))
     detail={'id':ident,'text':literal,'assertions':sentences,'outgoing':mentions[ident],'incoming':incoming[ident],'boxes':boxes,'width':width,'height':height,'sha256':n.get('image_sha256'),'ocrMethod':data.get('method'),'transcriptionSource':'GPT-4.1-mini' if n.get('literal_text') else 'RapidOCR fallback'}
     (HERE/'data/entities'/(ident+'.json')).write_text(json.dumps(detail,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 stats={'entities':len(nodes),'images':sum(has_images.values()),'hotspots':hotspots,'imagesWithHotspots':with_boxes,'geo':dict(collections.Counter(g['kind'] for g in geos.values())),'mentionEdges':sum(1 for m in state['mentions'] if m['source'] in ids and m['target'] in ids)}
+stats['statements']=statement_count
 (HERE/'data/catalog.json').write_text(json.dumps({'title':'VLMpedia','seed':'Paris','model':'black-forest-labs/flux-3-image-klein','scope':'Full recursive collection, including unexpanded frontier entities','stats':stats,'entities':catalog,'redirects':state.get('redirects',{})},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 # Keep only matching pilot assertions from the existing offline extraction.
 sample=HERE.parent/'work/acl_short/data/assertion_sample.json'

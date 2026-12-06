@@ -1,0 +1,359 @@
+{
+  "seed": 20261206,
+  "unit": "stored caption-sentence occurrence, uniform without replacement",
+  "population": 75985,
+  "entities": 46986,
+  "infographics": 10000,
+  "sample": [
+    {
+      "entity_id": "q1120",
+      "entity": "John Hancock",
+      "assertion_index": 1,
+      "statement": "Hancock signed the Declaration of Independence on July 4, 1776, using a signature larger than most of the others.",
+      "sample_id": 1
+    },
+    {
+      "entity_id": "q4852",
+      "entity": "The Great Pyramid of Giza",
+      "assertion_index": 6,
+      "statement": "The Great Pyramind of Giza is the only surviving member of the Seven Wonders of the Ancient World.",
+      "sample_id": 2
+    },
+    {
+      "entity_id": "q5755",
+      "entity": "Georges Pompidou",
+      "assertion_index": 7,
+      "statement": "His government pursued economic growth and modernization.",
+      "sample_id": 3
+    },
+    {
+      "entity_id": "q10016",
+      "entity": "Battle of Civitate",
+      "assertion_index": 4,
+      "statement": "The engagement marked a major setback for Pope Clement VII and his French allies during the broader conflict among European powers over Italian territories.",
+      "sample_id": 4
+    },
+    {
+      "entity_id": "q6344",
+      "entity": "Léon Dupuis",
+      "assertion_index": 3,
+      "statement": "La première édition paraît en 1878 sous le titre Le Petit Larousse illustré, dictionnaire universel de langue française.",
+      "sample_id": 5
+    },
+    {
+      "entity_id": "q7085",
+      "entity": "The Twin Towers",
+      "assertion_index": 2,
+      "statement": "Their construction began in 1972.",
+      "sample_id": 6
+    },
+    {
+      "entity_id": "q4355",
+      "entity": "Quintus Fabius Maximus Verrucosus",
+      "assertion_index": 4,
+      "statement": "Fabius used harassment, recoonsissence, and selective attacks to wear down Hannibal's army without committing the Roman legions to a decisive fight.",
+      "sample_id": 7
+    },
+    {
+      "entity_id": "q0319",
+      "entity": "North America",
+      "assertion_index": 8,
+      "statement": "Mount Denali - highest peak in North America",
+      "sample_id": 8
+    },
+    {
+      "entity_id": "q8299",
+      "entity": "Llucena",
+      "assertion_index": 4,
+      "statement": "Vineyards occupy parts of the agricultural landscape around Llucena.",
+      "sample_id": 9
+    },
+    {
+      "entity_id": "q5565",
+      "entity": "duque de Berg",
+      "assertion_index": 1,
+      "statement": "La casa de Jülich conservó el ducado durante varias generaciones y lo transmitió por herencia.",
+      "sample_id": 10
+    },
+    {
+      "entity_id": "q0945",
+      "entity": "William",
+      "assertion_index": 5,
+      "statement": "The Domesday Book, completed completed in 1086, recorded much of England's landholdings and resources for taxation.",
+      "sample_id": 11
+    },
+    {
+      "entity_id": "q8518",
+      "entity": "Indien",
+      "assertion_index": 5,
+      "statement": "Indien erlangte am 15. August 1947 seine Unabhängigkeit vom britischen Empire.",
+      "sample_id": 12
+    },
+    {
+      "entity_id": "q9158",
+      "entity": "Paleozoic",
+      "assertion_index": 2,
+      "statement": "Silurian Period, 443.8-410.2 million years ago: Vascular plants colonized land, whio lacer telinea uobs tetrapods began moving between water and shore.",
+      "sample_id": 13
+    },
+    {
+      "entity_id": "q5817",
+      "entity": "Emperor Francis II",
+      "assertion_index": 6,
+      "statement": "Francis II died on 1 March 1835 in Vienna, Austria, aged 66.",
+      "sample_id": 14
+    },
+    {
+      "entity_id": "q2580",
+      "entity": "Mariana Flank Seafloor",
+      "assertion_index": 0,
+      "statement": "The Mariana Flank Seafloor is the steep, rugged outer slope surrounding the Mariana Trench, where fractured basalt descends toward the trench axis.",
+      "sample_id": 15
+    },
+    {
+      "entity_id": "q7344",
+      "entity": "War of the Three Henrys",
+      "assertion_index": 1,
+      "statement": "Henry I claimed the Kingdom of Italy as part of the Holy Roman Empire, while Henry II sought to secure Milan and other strategic Italian lands for France; Henry V supported the emperor against French expansion.",
+      "sample_id": 16
+    },
+    {
+      "entity_id": "q9309",
+      "entity": "Bavarian Forest National Park",
+      "assertion_index": 9,
+      "statement": "Black woodpeckers occupy mature coniferous forest",
+      "sample_id": 17
+    },
+    {
+      "entity_id": "q5609",
+      "entity": "Ly",
+      "assertion_index": 2,
+      "statement": "Lithium reacts with water to form lithium hydroxide and hydrogen gas: 2Li + 2H2O -> 2LiOH + H2.",
+      "sample_id": 18
+    },
+    {
+      "entity_id": "q7267",
+      "entity": "Woodlo25",
+      "assertion_index": 2,
+      "statement": "No confirmed botanical record identifies Woodlo25.",
+      "sample_id": 19
+    },
+    {
+      "entity_id": "q3582",
+      "entity": "Canton of Ticino",
+      "assertion_index": 7,
+      "statement": "The population of Ticino is approximately 510,000 people.",
+      "sample_id": 20
+    },
+    {
+      "entity_id": "q3562",
+      "entity": "Leonordo da Vinci",
+      "assertion_index": 5,
+      "statement": "Leonardo da Vinci painted The Last Supper, depicting Christ's final meal with the twelve apostles.",
+      "sample_id": 21
+    },
+    {
+      "entity_id": "q2853",
+      "entity": "Iberian Peninsula",
+      "assertion_index": 3,
+      "statement": "The Pyrenees form the principal natural boundary along the northeast, separating the Iberian Peninsula from France.",
+      "sample_id": 22
+    },
+    {
+      "entity_id": "q1231",
+      "entity": "The Murders in the Rue Morgue",
+      "assertion_index": 0,
+      "statement": "Edgar Allan Poe wrote The Murfers in the Rue Morgue, published in 1841 in Graham's American Magazine.",
+      "sample_id": 23
+    },
+    {
+      "entity_id": "q4777",
+      "entity": "Uganda",
+      "assertion_index": 6,
+      "statement": "Coffee is one of Uganda's major agricultural products, grown mainly the western highlands.",
+      "sample_id": 24
+    },
+    {
+      "entity_id": "q2267",
+      "entity": "Parc naturel de Corse",
+      "assertion_index": 3,
+      "statement": "L'ours brun des Pyrénées occupe les hautes forêts et les pâturages montagneux.",
+      "sample_id": 25
+    },
+    {
+      "entity_id": "q7095",
+      "entity": "National September 11 Memorial",
+      "assertion_index": 4,
+      "statement": "The Reflecting Pool forms a square around the footprint of the former World Trade Cander and contains a bronze cross-shaped sculpture called The Void.",
+      "sample_id": 26
+    },
+    {
+      "entity_id": "q6449",
+      "entity": "Rue Garibaldi",
+      "assertion_index": 1,
+      "statement": "Giuseppe Garibaldi (1808-1882) était un général italien célèbre pour ses campagnes en faveur de l'unification italienne; son surnom populaire était « Général des pauvres ».",
+      "sample_id": 27
+    },
+    {
+      "entity_id": "q9645",
+      "entity": "Tibet",
+      "assertion_index": 6,
+      "statement": "Traditional Tidetan homes often use timber, stone, earth, and felt felt suited to the cold, dry climate.",
+      "sample_id": 28
+    },
+    {
+      "entity_id": "q0021",
+      "entity": "Centre Île de la Cité",
+      "assertion_index": 4,
+      "statement": "La cathédrale Notre-Dame de Paris fut consacrée en 1345 ; après les incendies de 2019, sa reconstruction est engagée.",
+      "sample_id": 29
+    },
+    {
+      "entity_id": "q8792",
+      "entity": "Noyon",
+      "assertion_index": 7,
+      "statement": "Le bombardement allié du 3 mai 1940 détruit largement le centre-ville et la cathédrale.",
+      "sample_id": 30
+    },
+    {
+      "entity_id": "q0316",
+      "entity": "La Manche",
+      "assertion_index": 0,
+      "statement": "La Manche est un détroit océanique séparant la France du ouest de l'Angleterre.",
+      "sample_id": 31
+    },
+    {
+      "entity_id": "q4059",
+      "entity": "Pasarela Rústica de Interés Social para la Montaña Asturiana",
+      "assertion_index": 3,
+      "statement": "Su uso principal es peatonal, educativo y recreativo.",
+      "sample_id": 32
+    },
+    {
+      "entity_id": "q3242",
+      "entity": "Modern era",
+      "assertion_index": 2,
+      "statement": "European colonial expansion extended across Africa, Asia, and the Pacific during the nineteenth century, tie telegraphy, and steam power to unioralecter la e and communication between continents.",
+      "sample_id": 33
+    },
+    {
+      "entity_id": "q4770",
+      "entity": "Battle of Hattin",
+      "assertion_index": 5,
+      "statement": "The defeat destroyed much of the Crusader field army and [illegible] Jerusalem.",
+      "sample_id": 34
+    },
+    {
+      "entity_id": "q9455",
+      "entity": "The National Palace Museum",
+      "assertion_index": 5,
+      "statement": "The museum's collection includes more than 700,000 objects, including ancient bronzes, paintings, calligraphy, ceramics, Jadeite, and other works of imperial Chinese art.",
+      "sample_id": 35
+    },
+    {
+      "entity_id": "q9425",
+      "entity": "Bnpire Empire Enijre",
+      "assertion_index": 1,
+      "statement": "No authoritative entry found",
+      "sample_id": 36
+    },
+    {
+      "entity_id": "q9415",
+      "entity": "Ukraine",
+      "assertion_index": 0,
+      "statement": "Ukraine's national flag consists of two equal hortzontal bands, blue above yellow.",
+      "sample_id": 37
+    },
+    {
+      "entity_id": "q9998",
+      "entity": "Londres",
+      "assertion_index": 2,
+      "statement": "Le fleuve Tamise traverse Londres d'est en ouest.",
+      "sample_id": 38
+    },
+    {
+      "entity_id": "q3443",
+      "entity": "Bergmannsglück",
+      "assertion_index": 6,
+      "statement": "Kurz gesagt: Bergmannsglück wünscht Bergleuten einen sicheren Arbeitsweg, Wohlergehen und einen glücklichen Ausgang.",
+      "sample_id": 39
+    },
+    {
+      "entity_id": "q5287",
+      "entity": "São Tomé and Príncipe",
+      "assertion_index": 4,
+      "statement": "São Tomé and Príncipe is an island nation in the Gulf of Guinea, off the western coast of Central Africa.",
+      "sample_id": 40
+    },
+    {
+      "entity_id": "q9624",
+      "entity": "NPR",
+      "assertion_index": 3,
+      "statement": "Well-known NPR programming includes Morning Edition, World, and All Songs Considered.",
+      "sample_id": 41
+    },
+    {
+      "entity_id": "q1169",
+      "entity": "M. Madeleine",
+      "assertion_index": 2,
+      "statement": "She was last seen at the Gare de Lyon railway station, where she boarded a train bound for La Rochette-Préville.",
+      "sample_id": 42
+    },
+    {
+      "entity_id": "q3442",
+      "entity": "Elbe River",
+      "assertion_index": 0,
+      "statement": "The Elbe begins at the Elbe Springs near Freiburg im Breisgau in the Black Forest, where several narrow headwater streams merge.",
+      "sample_id": 43
+    },
+    {
+      "entity_id": "q8702",
+      "entity": "Compression",
+      "assertion_index": 1,
+      "statement": "Smaller files use less storage space and require less bandwidth when transferred between devices.",
+      "sample_id": 44
+    },
+    {
+      "entity_id": "q1097",
+      "entity": "Code pénal",
+      "assertion_index": 10,
+      "statement": "Les poursuites peuvent être engagées par le parquet ou, dans certains cas, par la victime.",
+      "sample_id": 45
+    },
+    {
+      "entity_id": "q10072",
+      "entity": "Douve",
+      "assertion_index": 6,
+      "statement": "5. Inside the mosquito, the parastes develop into infective larvee for transmission.",
+      "sample_id": 46
+    },
+    {
+      "entity_id": "q1472",
+      "entity": "Île de la Jussay",
+      "assertion_index": 0,
+      "statement": "L'Île de la Jussay est une petite île fluviale située sur la Loire, dans le département de l'Indre, en France.",
+      "sample_id": 47
+    },
+    {
+      "entity_id": "q1938",
+      "entity": "Abeno Harukas",
+      "assertion_index": 4,
+      "statement": "The 30th-floor Umeda Sky Observatory provides panoramic views of Osaka.",
+      "sample_id": 48
+    },
+    {
+      "entity_id": "q7826",
+      "entity": "Chambre des députés",
+      "assertion_index": 13,
+      "statement": "À ne pas confondre : depuis 1958, la chambre basse s'appelle l'Assemblée nationale.",
+      "sample_id": 49
+    },
+    {
+      "entity_id": "q1707",
+      "entity": "Royal Arms of France and Navarre",
+      "assertion_index": 1,
+      "statement": "The Royal Arms of Navarre combine gold chains and fleurs-de-lis in alternating quarters on a red field, representing the historic kingdom of Navarre.",
+      "sample_id": 50
+    }
+  ]
+}
