@@ -65,7 +65,8 @@ python scripts/prepare.py /path/to/data
 python scripts/check.py
 ```
 
-OCR is local RapidOCR/ONNX. It caches recognized text, then matches original
+OCR is local RapidOCR/ONNX, using its bundled PP-OCRv4 detection and recognition
+models and mobile v2 orientation classifier. It caches recognized text, then matches original
 literal name mentions to canonical target IDs to place approximate red frames.
 Geolocation matches Wikipedia titles/redirects and Wikidata Earth coordinates,
 then associated places, then explicitly marked discovery-context positions.
