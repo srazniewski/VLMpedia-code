@@ -5,7 +5,7 @@ No secrets, paid models, or generation requests. First run geocode.py, then
 ocr.py; this exporter also works before OCR finishes, with empty hotspot lists.
 """
 from pathlib import Path
-import json,sys,collections,concurrent.futures,urllib.request
+import json,sys,collections,concurrent.futures,urllib.request,io
 from PIL import Image
 HERE=Path(os.environ.get('VLMPEDIA_SITE',str(Path(__file__).resolve().parents[2]/'VLMpedia'))).resolve()
 LAB=Path(sys.argv[1]) if len(sys.argv)>1 else HERE.parent/'work/infographic_queue_crawl'
@@ -26,14 +26,31 @@ for m in state['mentions']:
     if m['source'] in ids:mentions[m['source']].append({'target':m['target'],'name':m['literal_name']})
     if m['source'] in ids and m['target'] in ids:incoming[m['target']].append({'source':m['source'],'name':byid[m['source']]['name']})
 IMAGE_SIDE,IMAGE_QUALITY=map(int,os.environ.get('VLMPEDIA_IMAGE_PROFILE','1400:80').split(':'))
-IMAGE_PROFILE=f'{IMAGE_SIDE}px-q{IMAGE_QUALITY}-v1'
+THUMB_SIDE,THUMB_QUALITY=400,78
+available=[n for n in nodes if (LAB/(n['id']+'.png')).exists()]
+if len(available)>4000:
+    # Estimate with a small deterministic spread across the actual corpus.
+    # Leave room for entity JSON, vendor assets and archived preview files.
+    sample=[available[round(i*(len(available)-1)/15)] for i in range(16)]
+    for side,quality,thumb_side,thumb_quality in [(900,60,320,60),(900,50,320,55),(800,55,300,55),(750,50,280,50)]:
+        sizes=[]
+        for n in sample:
+            im=Image.open(LAB/(n['id']+'.png')).convert('RGB');im.thumbnail((side,side))
+            out=io.BytesIO();im.save(out,'WEBP',quality=quality,method=4)
+            im.thumbnail((thumb_side,round(thumb_side*.75)))
+            thumb=io.BytesIO();im.save(thumb,'WEBP',quality=thumb_quality,method=4)
+            sizes.append(out.tell()+thumb.tell())
+        IMAGE_SIDE,IMAGE_QUALITY,THUMB_SIDE,THUMB_QUALITY=side,quality,thumb_side,thumb_quality
+        if sum(sizes)/len(sizes)*len(available)<780*1024**2:break
+    print('Preview profile',IMAGE_SIDE,IMAGE_QUALITY,THUMB_SIDE,THUMB_QUALITY,flush=True)
+IMAGE_PROFILE=f'{IMAGE_SIDE}px-q{IMAGE_QUALITY}-thumb{THUMB_SIDE}-q{THUMB_QUALITY}-v2'
 image_manifest=HERE/'.cache/web_image_profile.json'
 previous_profile=json.loads(image_manifest.read_text()).get('profile') if image_manifest.exists() else None
 def images(n):
     ident=n['id'];p=LAB/(ident+'.png');dest=HERE/'images'/(ident+'.webp')
     if p.exists() and (not dest.exists() or previous_profile!=IMAGE_PROFILE):
         im=Image.open(p).convert('RGB');im.thumbnail((IMAGE_SIDE,IMAGE_SIDE));im.save(dest,'WEBP',quality=IMAGE_QUALITY,method=4)
-        im.thumbnail((400,300));im.save(HERE/'images/thumbs'/(ident+'.webp'),'WEBP',quality=78,method=4)
+        im.thumbnail((THUMB_SIDE,round(THUMB_SIDE*.75)));im.save(HERE/'images/thumbs'/(ident+'.webp'),'WEBP',quality=THUMB_QUALITY,method=4)
     return p.exists()
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:has_images=dict(zip([n['id'] for n in nodes],pool.map(images,nodes)))
 image_manifest.write_text(json.dumps({'profile':IMAGE_PROFILE}),encoding='utf-8')
