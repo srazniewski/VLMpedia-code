@@ -48,6 +48,11 @@ def main(args):
     report['elicitation']=load(run/'run.json');save(report_path,report)
     stage('ocr_final',[sys.executable,'-u',str(ROOT/'scripts/ocr.py'),str(data)])
     stage('geolocation',[sys.executable,'-u',str(ROOT/'scripts/geocode.py'),str(data/'state.json')])
+    # Keep previews within GitHub Pages' site limit as the corpus grows.
+    # Full-resolution PNGs are kept separately without alteration.
+    current=load(data/'state.json')
+    image_count=sum((data/(n['id']+'.png')).exists() for n in current['nodes'])
+    if image_count>4000:env.setdefault('VLMPEDIA_IMAGE_PROFILE','900:60')
     stage('export',[sys.executable,'-u',str(ROOT/'scripts/prepare.py'),str(data)])
     stage('validation',[sys.executable,'-u',str(ROOT/'scripts/check.py')])
     catalog=load(site/'data/catalog.json')
