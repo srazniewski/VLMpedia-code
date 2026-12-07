@@ -40,7 +40,7 @@ class CanonicalTests(unittest.TestCase):
             if expected is None:
                 idx.add(key,str(len(keys)));keys.append(key)
 
-    def test_migration_preserves_edges_and_raw_images(self):
+    def test_migration_discards_duplicate_edges_and_preserves_retained_image(self):
         with tempfile.TemporaryDirectory() as d:
             lab=Path(d)
             nodes=[{'id':f'q{i:04d}','name':n,'key':norm(n),'status':'queued',
@@ -53,7 +53,7 @@ class CanonicalTests(unittest.TestCase):
             self.assertEqual(report['merged_labels'],1)
             out=json.loads((lab/'state.json').read_text())
             self.assertEqual(out['redirects']['q0000'],'q0001')
-            self.assertEqual(out['mentions'][0]['target'],'q0001')
+            self.assertEqual(out['mentions'],[])
             self.assertEqual((lab/'q0001.png').read_bytes(),b'original')
 
 if __name__=='__main__': unittest.main()

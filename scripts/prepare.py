@@ -12,7 +12,7 @@ LAB=Path(sys.argv[1]) if len(sys.argv)>1 else HERE.parent/'work/infographic_queu
 state=json.loads((LAB/'state.json').read_text(encoding='utf-8'));nodes=state['nodes'];ids={n['id'] for n in nodes}
 geos=json.loads((HERE/'data/geolocations.json').read_text(encoding='utf-8'))
 for path in ['data/entities','images/thumbs','vendor/images']:(HERE/path).mkdir(parents=True,exist_ok=True)
-mentions=collections.defaultdict(list);merged_mentions=collections.defaultdict(list);incoming=collections.defaultdict(list);merged_incoming=collections.defaultdict(list)
+mentions=collections.defaultdict(list);incoming=collections.defaultdict(list)
 byid={n['id']:n for n in state['nodes']}
 assertions=collections.defaultdict(list)
 # Reuse sentences already extracted during the earlier dataset work. Never
@@ -22,13 +22,16 @@ for path in (HERE.parent/'work/short_paper_data').glob('assertions_*.json'):
     for assertion in raw.get('accepted',[]):
         ident=assertion['source'];sentence=assertion['sentence']
         if ident in ids and sentence not in assertions[ident]:assertions[ident].append(sentence)
+# Legacy duplicate posters are discarded, not folded into the retained image.
+# Legacy duplicate posters are discarded, not folded into the retained image.
 for m in state['mentions']:
-    if m['source'] in ids:
-        if m.get('original_source',m['source'])==m['source']:mentions[m['source']].append({'target':m['target'],'name':m['literal_name']})
-        else:merged_mentions[m['source']].append({'target':m['target'],'name':m['literal_name'],'sourceImage':m['original_source']})
-    if m['source'] in ids and m['target'] in ids:
-        if m.get('original_source',m['source'])==m['source']:incoming[m['target']].append({'source':m['source'],'name':byid[m['source']]['name']})
-        else:merged_incoming[m['target']].append({'source':m['source'],'name':byid[m['source']]['name'],'sourceImage':m['original_source']})
+    if m.get('original_source',m['source'])!=m['source']:continue
+    if m['source'] in ids:mentions[m['source']].append({'target':m['target'],'name':m['literal_name']})
+    if m['source'] in ids and m['target'] in ids:incoming[m['target']].append({'source':m['source'],'name':byid[m['source']]['name']})
+for ident in state.get('redirects',{}):
+    if ident not in ids:
+        for directory,suffix in [('images','.webp'),('images/thumbs','.webp'),('data/entities','.json')]:
+            (HERE/directory/(ident+suffix)).unlink(missing_ok=True)
 IMAGE_SIDE,IMAGE_QUALITY=map(int,os.environ.get('VLMPEDIA_IMAGE_PROFILE','1400:80').split(':'))
 THUMB_SIDE,THUMB_QUALITY=400,78
 available=[n for n in nodes if (LAB/(n['id']+'.png')).exists()]
@@ -70,9 +73,9 @@ for n in nodes:
     sentences=n.get('assertions') or assertions[ident]
     statement_count+=len(sentences)
     literal=n.get('literal_text') or '\n'.join(line['text'] for line in data.get('lines',[]))
-    detail={'id':ident,'text':literal,'assertions':sentences,'outgoing':mentions[ident],'mergedOutgoing':merged_mentions[ident],'incoming':incoming[ident],'mergedIncoming':merged_incoming[ident],'boxes':boxes,'width':width,'height':height,'sha256':n.get('image_sha256'),'ocrMethod':data.get('method'),'transcriptionSource':'GPT-4.1-mini' if n.get('literal_text') else 'RapidOCR fallback'}
+    detail={'id':ident,'text':literal,'assertions':sentences,'outgoing':mentions[ident],'incoming':incoming[ident],'boxes':boxes,'width':width,'height':height,'sha256':n.get('image_sha256'),'ocrMethod':data.get('method'),'transcriptionSource':'GPT-4.1-mini' if n.get('literal_text') else 'RapidOCR fallback'}
     (HERE/'data/entities'/(ident+'.json')).write_text(json.dumps(detail,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
-stats={'entities':len(nodes),'images':sum(has_images.values()),'hotspots':hotspots,'imagesWithHotspots':with_boxes,'geo':dict(collections.Counter(g['kind'] for g in geos.values())),'mentionEdges':sum(1 for m in state['mentions'] if m['source'] in ids and m['target'] in ids)}
+stats={'entities':len(nodes),'images':sum(has_images.values()),'hotspots':hotspots,'imagesWithHotspots':with_boxes,'geo':dict(collections.Counter(g['kind'] for g in geos.values())),'mentionEdges':sum(len(v) for v in incoming.values())}
 stats['statements']=statement_count
 (HERE/'data/catalog.json').write_text(json.dumps({'title':'VLMpedia','seed':'Paris','model':'black-forest-labs/flux-3-image-klein','scope':'Full recursive collection, including unexpanded frontier entities','stats':stats,'entities':catalog,'redirects':state.get('redirects',{})},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 # Keep only matching pilot assertions from the existing offline extraction.

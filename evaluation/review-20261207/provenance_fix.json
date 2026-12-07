@@ -1,4 +1,6 @@
 {
   "affected_canonical_pages": 53,
-  "archived_source_edges": 773
+  "archived_source_edges": 773,
+  "resolution": "Discard duplicate posters and their outgoing mentions; no merged-poster interface.",
+  "discarded_duplicate_mentions": 773
 }

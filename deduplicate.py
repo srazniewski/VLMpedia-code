@@ -50,12 +50,19 @@ def migrate(lab, apply=False):
         if p == n['id']:
             p = None if n['id'] == 'q0000' else 'q0000'
         n['first_parent'] = p
+    mentions = []
     for mention in state['mentions']:
         old_source = mention['source']
-        mention['source'] = resolve(old_source)
+        # A duplicate poster contributes no outgoing facts or mentions.
+        # Only inbound names redirect to the retained representative.
+        if (mention.get('original_source', old_source) != old_source
+                or resolve(old_source) != old_source):
+            continue
         mention['target'] = resolve(mention['target'])
-        if old_source != mention['source']:
-            mention.setdefault('original_source', old_source)
+        mention.pop('original_source', None)
+        mentions.append(mention)
+    discarded_mentions = len(state['mentions']) - len(mentions)
+    state['mentions'] = mentions
     before = len(state['nodes'])
     state['nodes'] = sorted(kept.values(), key=lambda n: int(n['id'][1:]))
     state['queue'] = list(dict.fromkeys(resolve(q) for q in state['queue']
@@ -68,6 +75,7 @@ def migrate(lab, apply=False):
     state.pop('summary', None)
     report = {'before_labels': before, 'after_labels': len(kept),
               'merged_labels': len(removed),
+              'discarded_duplicate_mentions': discarded_mentions,
               'merged_elicited_labels': sum((lab/(n['id']+'.png')).exists() for n in removed),
               'remaining_elicited': sum((lab/(n['id']+'.png')).exists() for n in kept.values()),
               'remaining_queued': len(state['queue']),

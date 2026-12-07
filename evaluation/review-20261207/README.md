@@ -89,7 +89,8 @@ website previews. Some source captions already contain malformed pseudo-text.
 `provenance_fix.json` describes the export bug affecting 53 canonical pages:
 773 outgoing edges came from other, edit-distance-merged source posters.
 Africa q0321 inherited Roman names from Arrica q0359. Those words really
-appear in q0359; they are not hallucinated by the reader in Africa. The export
-now separates current-poster `outgoing` from `mergedOutgoing`, whose entries
-retain `sourceImage`. Incoming edges are likewise split into `incoming` and `mergedIncoming` on 648 target pages. The site labels and links these archived source posters.
-No assertion, raw image or original mention record was deleted.
+appear in q0359; they are not hallucinated by the reader in Africa. The duplicate posters and their outgoing mentions are now discarded, rather
+than displayed as merged content. The crawl already blocks new labels within
+edit distance one (with protected numbers and Roman numerals), redirecting
+those names to the existing entity. The retrospective cleanup drops 773
+mentions from duplicate posters. There is no merged-poster UI.
