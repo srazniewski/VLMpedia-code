@@ -1,0 +1,45 @@
+{
+  "job": {
+    "id": "colosseum-2026120701",
+    "subject": "Colosseum in Rome",
+    "seed": 2026120701,
+    "prompt": "Create a clear, realistic illustration of Colosseum in Rome, showing the whole subject. No text, captions, labels, legends, or infographic panels."
+  },
+  "request": {
+    "model": "black-forest-labs/flux-3-image-klein",
+    "prompt": "Create a clear, realistic illustration of Colosseum in Rome, showing the whole subject. No text, captions, labels, legends, or infographic panels.",
+    "resolution": "1.5K",
+    "aspect_ratio": "4:3",
+    "seed": 2026120701,
+    "n": 1,
+    "output_format": "png",
+    "response_format": "b64_json",
+    "provider": {
+      "only": [
+        "black-forest-labs"
+      ],
+      "allow_fallbacks": false
+    }
+  },
+  "usage": {
+    "prompt_tokens": 37,
+    "completion_tokens": 4175,
+    "total_tokens": 4212,
+    "cost": 0.011,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.011,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0.011
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 4175
+    }
+  },
+  "elapsed": 11.780497312545776,
+  "sha256": "1e652d20dc19474cca1bf220a25403d7c98ed768a0ef085b1ec8b2870b9cf16c"
+}

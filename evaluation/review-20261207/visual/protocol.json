@@ -1,0 +1,144 @@
+{
+  "registered_before_generation": true,
+  "cohort": [
+    [
+      "scotland",
+      "national flag of Scotland",
+      "q0985",
+      2,
+      "red Saint Andrew cross",
+      "q6943",
+      2,
+      "white saltire on blue"
+    ],
+    [
+      "monaco",
+      "national flag of Monaco",
+      "q3524",
+      4,
+      "vertical red and white bands",
+      null,
+      null,
+      null
+    ],
+    [
+      "france",
+      "royal coat of arms of France",
+      "q1707",
+      0,
+      "blue fleurs-de-lis on gold",
+      null,
+      null,
+      null
+    ],
+    [
+      "switzerland",
+      "national flag of Switzerland",
+      "q6951",
+      5,
+      "red cross on white",
+      null,
+      null,
+      null
+    ],
+    [
+      "colosseum",
+      "Colosseum in Rome",
+      "q0607",
+      4,
+      "five external levels",
+      null,
+      null,
+      null
+    ],
+    [
+      "eagle",
+      "adult bald eagle",
+      "q2510",
+      4,
+      "white head and white tail",
+      null,
+      null,
+      null
+    ]
+  ],
+  "jobs": [
+    {
+      "id": "scotland-2026120701",
+      "subject": "national flag of Scotland",
+      "seed": 2026120701,
+      "prompt": "Create a clear, realistic illustration of national flag of Scotland, showing the whole subject. No text, captions, labels, legends, or infographic panels."
+    },
+    {
+      "id": "scotland-2026120702",
+      "subject": "national flag of Scotland",
+      "seed": 2026120702,
+      "prompt": "Create a clear, realistic illustration of national flag of Scotland, showing the whole subject. No text, captions, labels, legends, or infographic panels."
+    },
+    {
+      "id": "monaco-2026120701",
+      "subject": "national flag of Monaco",
+      "seed": 2026120701,
+      "prompt": "Create a clear, realistic illustration of national flag of Monaco, showing the whole subject. No text, captions, labels, legends, or infographic panels."
+    },
+    {
+      "id": "monaco-2026120702",
+      "subject": "national flag of Monaco",
+      "seed": 2026120702,
+      "prompt": "Create a clear, realistic illustration of national flag of Monaco, showing the whole subject. No text, captions, labels, legends, or infographic panels."
+    },
+    {
+      "id": "france-2026120701",
+      "subject": "royal coat of arms of France",
+      "seed": 2026120701,
+      "prompt": "Create a clear, realistic illustration of royal coat of arms of France, showing the whole subject. No text, captions, labels, legends, or infographic panels."
+    },
+    {
+      "id": "france-2026120702",
+      "subject": "royal coat of arms of France",
+      "seed": 2026120702,
+      "prompt": "Create a clear, realistic illustration of royal coat of arms of France, showing the whole subject. No text, captions, labels, legends, or infographic panels."
+    },
+    {
+      "id": "switzerland-2026120701",
+      "subject": "national flag of Switzerland",
+      "seed": 2026120701,
+      "prompt": "Create a clear, realistic illustration of national flag of Switzerland, showing the whole subject. No text, captions, labels, legends, or infographic panels."
+    },
+    {
+      "id": "switzerland-2026120702",
+      "subject": "national flag of Switzerland",
+      "seed": 2026120702,
+      "prompt": "Create a clear, realistic illustration of national flag of Switzerland, showing the whole subject. No text, captions, labels, legends, or infographic panels."
+    },
+    {
+      "id": "colosseum-2026120701",
+      "subject": "Colosseum in Rome",
+      "seed": 2026120701,
+      "prompt": "Create a clear, realistic illustration of Colosseum in Rome, showing the whole subject. No text, captions, labels, legends, or infographic panels."
+    },
+    {
+      "id": "colosseum-2026120702",
+      "subject": "Colosseum in Rome",
+      "seed": 2026120702,
+      "prompt": "Create a clear, realistic illustration of Colosseum in Rome, showing the whole subject. No text, captions, labels, legends, or infographic panels."
+    },
+    {
+      "id": "eagle-2026120701",
+      "subject": "adult bald eagle",
+      "seed": 2026120701,
+      "prompt": "Create a clear, realistic illustration of adult bald eagle, showing the whole subject. No text, captions, labels, legends, or infographic panels."
+    },
+    {
+      "id": "eagle-2026120702",
+      "subject": "adult bald eagle",
+      "seed": 2026120702,
+      "prompt": "Create a clear, realistic illustration of adult bald eagle, showing the whole subject. No text, captions, labels, legends, or infographic panels."
+    }
+  ],
+  "selection": "Purposeful diagnostic cohort of 6 resolved subjects, including 5 suspect caption claims and 2 supported caption claims (Scotland has both). Not a random accuracy benchmark.",
+  "rule": "Generation supplies only subject identity and generic presentation. Analyst observes visible color, layout, or level count without treating captions as evidence. Unassessable views remain unassessable.",
+  "budget_cap_usd": 10,
+  "conservative_reservation_per_call": 0.05,
+  "planned_calls": 12
+}

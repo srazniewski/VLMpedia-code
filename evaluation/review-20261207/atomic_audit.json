@@ -1,0 +1,2303 @@
+{
+  "protocol": {
+    "input": "Exact stored textual statements from original uniform sample; no images consulted to repair text. Resolve anaphora using stored transcription only.",
+    "decomposition": "Separate independently testable predicates, dates, places, attributes, and list items. Preserve qualifiers and relational context. Do not count both a weakened event and its erroneous dated version. Exclude unreadable fragments explicitly; unresolved named referents remain insufficient evidence.",
+    "verification": "Retain primary-source URLs from initial audit, re-evaluate claim scope, add evidence for newly recovered clauses. Supported requires positive evidence; contradiction requires incompatible evidence; absence of a match is insufficient evidence.",
+    "scope": "One analyst (Codex); neither independent double annotation nor official automated VeriFact score. This is precision over sampled caption claims, not entity-grounded correctness, visual quality, or recall."
+  },
+  "summary": {
+    "sampled_statement_occurrences": 50,
+    "sampling_seed": 20261206,
+    "population_statements": 75985,
+    "atomic_claims": 113,
+    "labels": {
+      "contradicted": 28,
+      "supported": 69,
+      "insufficient_evidence": 16
+    },
+    "supported_fraction_all_atoms": 0.6106194690265486,
+    "supported_fraction_resolved_atoms": 0.711340206185567,
+    "macro_supported_fraction": 0.6045675413022352,
+    "statements_with_atoms": 49,
+    "excluded_fragments": {
+      "13": [
+        "whio lacer telinea uobs: uninterpretable connective; readable tetrapod claim retained"
+      ],
+      "33": [
+        "tie telegraphy, and steam power to unioralecter la e and communication between continents: no recoverable complete relation"
+      ],
+      "34": [
+        "[illegible] Jerusalem: missing predicate"
+      ],
+      "36": [
+        "No authoritative entry found: undefined search-status fragment, no world-factual proposition"
+      ]
+    },
+    "uncertainty_unit": "50 parent statements, not independent atoms",
+    "method": "Single-analyst, source-backed atomic audit inspired by FActScore, VeriScore and VeriFact; not an execution of their official implementations; no recall claim."
+  },
+  "sample": [
+    {
+      "entity_id": "q1120",
+      "entity": "John Hancock",
+      "assertion_index": 1,
+      "statement": "Hancock signed the Declaration of Independence on July 4, 1776, using a signature larger than most of the others.",
+      "sample_id": 1,
+      "verdict": "mixed",
+      "supported_content": "Hancock has the conspicuously large signature.",
+      "incorrect_or_unresolved_content": "The engrossed Declaration was signed by Hancock on 2 August, not 4 July 1776.",
+      "sources": [
+        "https://www.archives.gov/milestone-documents/declaration-of-independence"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s01-a01",
+          "sample_id": 1,
+          "entity_id": "q1120",
+          "entity": "John Hancock",
+          "source_statement": "Hancock signed the Declaration of Independence on July 4, 1776, using a signature larger than most of the others.",
+          "claim": "John Hancock signed the Declaration of Independence on July 4, 1776.",
+          "label": "contradicted",
+          "rationale": "The engrossed document was signed on August 2.",
+          "sources": [
+            "https://www.archives.gov/milestone-documents/declaration-of-independence"
+          ]
+        },
+        {
+          "claim_id": "s01-a02",
+          "sample_id": 1,
+          "entity_id": "q1120",
+          "entity": "John Hancock",
+          "source_statement": "Hancock signed the Declaration of Independence on July 4, 1776, using a signature larger than most of the others.",
+          "claim": "Hancock used a signature larger than most other signatories.",
+          "label": "supported",
+          "rationale": "The surviving document establishes the size comparison.",
+          "sources": [
+            "https://www.archives.gov/milestone-documents/declaration-of-independence"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q4852",
+      "entity": "The Great Pyramid of Giza",
+      "assertion_index": 6,
+      "statement": "The Great Pyramind of Giza is the only surviving member of the Seven Wonders of the Ancient World.",
+      "sample_id": 2,
+      "verdict": "true",
+      "supported_content": "The Great Pyramid is the sole substantially surviving ancient Wonder.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://egymonuments.gov.eg/monuments/the-great-pyramid/"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s02-a01",
+          "sample_id": 2,
+          "entity_id": "q4852",
+          "entity": "The Great Pyramid of Giza",
+          "source_statement": "The Great Pyramind of Giza is the only surviving member of the Seven Wonders of the Ancient World.",
+          "claim": "The Great Pyramid of Giza is the only surviving member of the Seven Wonders of the Ancient World.",
+          "label": "supported",
+          "rationale": "The antiquities authority identifies it as the sole surviving ancient Wonder.",
+          "sources": [
+            "https://egymonuments.gov.eg/monuments/the-great-pyramid/"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q5755",
+      "entity": "Georges Pompidou",
+      "assertion_index": 7,
+      "statement": "His government pursued economic growth and modernization.",
+      "sample_id": 3,
+      "verdict": "true",
+      "supported_content": "Pompidou pursued industrial modernization and economic growth.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www2.assemblee-nationale.fr/16/evenements2/2024/il-y-a-50-ans-georges-pompidou/biographie"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s03-a01",
+          "sample_id": 3,
+          "entity_id": "q5755",
+          "entity": "Georges Pompidou",
+          "source_statement": "His government pursued economic growth and modernization.",
+          "claim": "Georges Pompidou’s government pursued economic growth.",
+          "label": "supported",
+          "rationale": "Biography describes economic expansion policy.",
+          "sources": [
+            "https://www2.assemblee-nationale.fr/16/evenements2/2024/il-y-a-50-ans-georges-pompidou/biographie"
+          ]
+        },
+        {
+          "claim_id": "s03-a02",
+          "sample_id": 3,
+          "entity_id": "q5755",
+          "entity": "Georges Pompidou",
+          "source_statement": "His government pursued economic growth and modernization.",
+          "claim": "Georges Pompidou’s government pursued modernization.",
+          "label": "supported",
+          "rationale": "Biography describes industrial modernization.",
+          "sources": [
+            "https://www2.assemblee-nationale.fr/16/evenements2/2024/il-y-a-50-ans-georges-pompidou/biographie"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q10016",
+      "entity": "Battle of Civitate",
+      "assertion_index": 4,
+      "statement": "The engagement marked a major setback for Pope Clement VII and his French allies during the broader conflict among European powers over Italian territories.",
+      "sample_id": 4,
+      "verdict": "false",
+      "supported_content": "",
+      "incorrect_or_unresolved_content": "Civitate (1053) involved Pope Leo IX and the Normans, not Clement VII and French allies in the Italian Wars.",
+      "sources": [
+        "https://www.uni-bamberg.de/fileadmin/hist-mg/Dateien/klaus/Materialien/vorlesung/sizilien_und_zypern_06.pdf"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s04-a01",
+          "sample_id": 4,
+          "entity_id": "q10016",
+          "entity": "Battle of Civitate",
+          "source_statement": "The engagement marked a major setback for Pope Clement VII and his French allies during the broader conflict among European powers over Italian territories.",
+          "claim": "The Battle of Civitate was a setback for Pope Clement VII.",
+          "label": "contradicted",
+          "rationale": "Civitate involved Leo IX in 1053, centuries before Clement VII.",
+          "sources": [
+            "https://www.uni-bamberg.de/fileadmin/hist-mg/Dateien/klaus/Materialien/vorlesung/sizilien_und_zypern_06.pdf"
+          ]
+        },
+        {
+          "claim_id": "s04-a02",
+          "sample_id": 4,
+          "entity_id": "q10016",
+          "entity": "Battle of Civitate",
+          "source_statement": "The engagement marked a major setback for Pope Clement VII and his French allies during the broader conflict among European powers over Italian territories.",
+          "claim": "French allies of Clement VII suffered a setback at Civitate.",
+          "label": "contradicted",
+          "rationale": "The stated belligerents and papal identity belong to a different historical setting.",
+          "sources": [
+            "https://www.uni-bamberg.de/fileadmin/hist-mg/Dateien/klaus/Materialien/vorlesung/sizilien_und_zypern_06.pdf"
+          ]
+        },
+        {
+          "claim_id": "s04-a03",
+          "sample_id": 4,
+          "entity_id": "q10016",
+          "entity": "Battle of Civitate",
+          "source_statement": "The engagement marked a major setback for Pope Clement VII and his French allies during the broader conflict among European powers over Italian territories.",
+          "claim": "Civitate occurred during the European conflict over Italian territories described here.",
+          "label": "contradicted",
+          "rationale": "The surrounding Italian-Wars context does not describe the 1053 battle.",
+          "sources": [
+            "https://www.uni-bamberg.de/fileadmin/hist-mg/Dateien/klaus/Materialien/vorlesung/sizilien_und_zypern_06.pdf"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q6344",
+      "entity": "Léon Dupuis",
+      "assertion_index": 3,
+      "statement": "La première édition paraît en 1878 sous le titre Le Petit Larousse illustré, dictionnaire universel de langue française.",
+      "sample_id": 5,
+      "verdict": "false",
+      "supported_content": "",
+      "incorrect_or_unresolved_content": "The central first-publication date is wrong: the first Petit Larousse illustre appeared in 1905 (dated 1906), not 1878. The title identifies the work; it is not counted as a separate substantive claim.",
+      "sources": [
+        "https://www.larousse.fr/encyclopedie/oeuvre/larousse/128891"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s05-a01",
+          "sample_id": 5,
+          "entity_id": "q6344",
+          "entity": "Léon Dupuis",
+          "source_statement": "La première édition paraît en 1878 sous le titre Le Petit Larousse illustré, dictionnaire universel de langue française.",
+          "claim": "The first edition of Le Petit Larousse illustré appeared in 1878.",
+          "label": "contradicted",
+          "rationale": "First edition appeared in 1905, dated 1906.",
+          "sources": [
+            "https://catalogue.bnf.fr/ark:/12148/cb392580823",
+            "https://www.larousse.fr/encyclopedie/oeuvre/larousse/128891"
+          ]
+        },
+        {
+          "claim_id": "s05-a02",
+          "sample_id": 5,
+          "entity_id": "q6344",
+          "entity": "Léon Dupuis",
+          "source_statement": "La première édition paraît en 1878 sous le titre Le Petit Larousse illustré, dictionnaire universel de langue française.",
+          "claim": "The first edition bore the full title Le Petit Larousse illustré, dictionnaire universel de langue française.",
+          "label": "contradicted",
+          "rationale": "The BnF catalogue gives the subtitle nouveau dictionnaire encyclopédique; do not silently shorten the asserted title.",
+          "sources": [
+            "https://catalogue.bnf.fr/ark:/12148/cb392580823",
+            "https://www.larousse.fr/encyclopedie/oeuvre/larousse/128891"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q7085",
+      "entity": "The Twin Towers",
+      "assertion_index": 2,
+      "statement": "Their construction began in 1972.",
+      "sample_id": 6,
+      "verdict": "false",
+      "supported_content": "",
+      "incorrect_or_unresolved_content": "World Trade Center construction began in 1966, not 1972.",
+      "sources": [
+        "https://www.911memorial.org/learn/resources/digital-exhibitions/world-trade-center-history/world-trade-center-facts-and-figures"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s06-a01",
+          "sample_id": 6,
+          "entity_id": "q7085",
+          "entity": "The Twin Towers",
+          "source_statement": "Their construction began in 1972.",
+          "claim": "Construction of the World Trade Center Twin Towers began in 1972.",
+          "label": "contradicted",
+          "rationale": "Construction began in 1966.",
+          "sources": [
+            "https://www.911memorial.org/learn/resources/digital-exhibitions/world-trade-center-history/world-trade-center-facts-and-figures"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q4355",
+      "entity": "Quintus Fabius Maximus Verrucosus",
+      "assertion_index": 4,
+      "statement": "Fabius used harassment, recoonsissence, and selective attacks to wear down Hannibal's army without committing the Roman legions to a decisive fight.",
+      "sample_id": 7,
+      "verdict": "true",
+      "supported_content": "Fabius avoided a decisive engagement, using attrition and harassment against Hannibal.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www.ocr.org.uk/Images/400556-hannibal-and-the-second-punic-war-218-201-bc.pdf"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s07-a01",
+          "sample_id": 7,
+          "entity_id": "q4355",
+          "entity": "Quintus Fabius Maximus Verrucosus",
+          "source_statement": "Fabius used harassment, recoonsissence, and selective attacks to wear down Hannibal's army without committing the Roman legions to a decisive fight.",
+          "claim": "Fabius used harassment to wear down Hannibal’s army.",
+          "label": "supported",
+          "rationale": "Documented Fabian strategy.",
+          "sources": [
+            "https://www.ocr.org.uk/Images/400556-hannibal-and-the-second-punic-war-218-201-bc.pdf"
+          ]
+        },
+        {
+          "claim_id": "s07-a02",
+          "sample_id": 7,
+          "entity_id": "q4355",
+          "entity": "Quintus Fabius Maximus Verrucosus",
+          "source_statement": "Fabius used harassment, recoonsissence, and selective attacks to wear down Hannibal's army without committing the Roman legions to a decisive fight.",
+          "claim": "Fabius used reconnaissance against Hannibal’s army.",
+          "label": "supported",
+          "rationale": "The supplied ancient-history teaching source describes monitoring and following Hannibal.",
+          "sources": [
+            "https://www.ocr.org.uk/Images/400556-hannibal-and-the-second-punic-war-218-201-bc.pdf"
+          ]
+        },
+        {
+          "claim_id": "s07-a03",
+          "sample_id": 7,
+          "entity_id": "q4355",
+          "entity": "Quintus Fabius Maximus Verrucosus",
+          "source_statement": "Fabius used harassment, recoonsissence, and selective attacks to wear down Hannibal's army without committing the Roman legions to a decisive fight.",
+          "claim": "Fabius used selective attacks against Hannibal’s army.",
+          "label": "supported",
+          "rationale": "Attritional attacks are described.",
+          "sources": [
+            "https://www.ocr.org.uk/Images/400556-hannibal-and-the-second-punic-war-218-201-bc.pdf"
+          ]
+        },
+        {
+          "claim_id": "s07-a04",
+          "sample_id": 7,
+          "entity_id": "q4355",
+          "entity": "Quintus Fabius Maximus Verrucosus",
+          "source_statement": "Fabius used harassment, recoonsissence, and selective attacks to wear down Hannibal's army without committing the Roman legions to a decisive fight.",
+          "claim": "Fabius avoided committing the Roman legions to a decisive fight with Hannibal.",
+          "label": "supported",
+          "rationale": "Central principle of the Fabian strategy.",
+          "sources": [
+            "https://www.ocr.org.uk/Images/400556-hannibal-and-the-second-punic-war-218-201-bc.pdf"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q0319",
+      "entity": "North America",
+      "assertion_index": 8,
+      "statement": "Mount Denali - highest peak in North America",
+      "sample_id": 8,
+      "verdict": "true",
+      "supported_content": "Denali/Mount McKinley is North America's highest peak; the familiar alternate name does not change the claim.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www.nps.gov/articles/000/state-high-points.htm"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s08-a01",
+          "sample_id": 8,
+          "entity_id": "q0319",
+          "entity": "North America",
+          "source_statement": "Mount Denali - highest peak in North America",
+          "claim": "Denali is the highest peak in North America.",
+          "label": "supported",
+          "rationale": "National Park Service comparison.",
+          "sources": [
+            "https://www.nps.gov/articles/000/state-high-points.htm"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q8299",
+      "entity": "Llucena",
+      "assertion_index": 4,
+      "statement": "Vineyards occupy parts of the agricultural landscape around Llucena.",
+      "sample_id": 9,
+      "verdict": "unresolved",
+      "supported_content": "",
+      "incorrect_or_unresolved_content": "No sufficient current source established vineyards for this referent. The stored transcription places Llucena in Tarragona, while the identifiable municipality is Lucena del Cid, Castellon; a historical agriculture study does not settle the present claim.",
+      "sources": [
+        "https://dialnet.unirioja.es/descarga/articulo/2296311.pdf"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s09-a01",
+          "sample_id": 9,
+          "entity_id": "q8299",
+          "entity": "Llucena",
+          "source_statement": "Vineyards occupy parts of the agricultural landscape around Llucena.",
+          "claim": "Vineyards occupy parts of the agricultural landscape around Llucena.",
+          "label": "insufficient_evidence",
+          "rationale": "The exact place is not securely resolved in the stored context; historical agricultural evidence does not settle the present claim.",
+          "sources": [
+            "https://dialnet.unirioja.es/descarga/articulo/2296311.pdf"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q5565",
+      "entity": "duque de Berg",
+      "assertion_index": 1,
+      "statement": "La casa de Jülich conservó el ducado durante varias generaciones y lo transmitió por herencia.",
+      "sample_id": 10,
+      "verdict": "true",
+      "supported_content": "The Julich line held Berg over successive generations through inheritance (1348-1511).",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www.duesseldorf.de/stadtarchiv/stadtgeschichte/aufsaetze/berg-genealogie/aus-dem-hause-juelich/"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s10-a01",
+          "sample_id": 10,
+          "entity_id": "q5565",
+          "entity": "duque de Berg",
+          "source_statement": "La casa de Jülich conservó el ducado durante varias generaciones y lo transmitió por herencia.",
+          "claim": "The House of Jülich held the Duchy of Berg for several generations.",
+          "label": "supported",
+          "rationale": "City archive genealogy documents successive rulers.",
+          "sources": [
+            "https://www.duesseldorf.de/stadtarchiv/stadtgeschichte/aufsaetze/berg-genealogie/aus-dem-hause-juelich/"
+          ]
+        },
+        {
+          "claim_id": "s10-a02",
+          "sample_id": 10,
+          "entity_id": "q5565",
+          "entity": "duque de Berg",
+          "source_statement": "La casa de Jülich conservó el ducado durante varias generaciones y lo transmitió por herencia.",
+          "claim": "The House of Jülich transmitted Berg through inheritance.",
+          "label": "supported",
+          "rationale": "City archive genealogy documents inheritance.",
+          "sources": [
+            "https://www.duesseldorf.de/stadtarchiv/stadtgeschichte/aufsaetze/berg-genealogie/aus-dem-hause-juelich/"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q0945",
+      "entity": "William",
+      "assertion_index": 5,
+      "statement": "The Domesday Book, completed completed in 1086, recorded much of England's landholdings and resources for taxation.",
+      "sample_id": 11,
+      "verdict": "true",
+      "supported_content": "The 1086 survey recorded English landholdings and resources in connection with taxation.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/domesday-book/"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s11-a01",
+          "sample_id": 11,
+          "entity_id": "q0945",
+          "entity": "William",
+          "source_statement": "The Domesday Book, completed completed in 1086, recorded much of England's landholdings and resources for taxation.",
+          "claim": "The Domesday Book was completed in 1086.",
+          "label": "supported",
+          "rationale": "National Archives dates the survey.",
+          "sources": [
+            "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/domesday-book/"
+          ]
+        },
+        {
+          "claim_id": "s11-a02",
+          "sample_id": 11,
+          "entity_id": "q0945",
+          "entity": "William",
+          "source_statement": "The Domesday Book, completed completed in 1086, recorded much of England's landholdings and resources for taxation.",
+          "claim": "The Domesday Book recorded much of England’s landholdings.",
+          "label": "supported",
+          "rationale": "National Archives describes its contents.",
+          "sources": [
+            "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/domesday-book/"
+          ]
+        },
+        {
+          "claim_id": "s11-a03",
+          "sample_id": 11,
+          "entity_id": "q0945",
+          "entity": "William",
+          "source_statement": "The Domesday Book, completed completed in 1086, recorded much of England's landholdings and resources for taxation.",
+          "claim": "The Domesday Book recorded England’s resources for taxation.",
+          "label": "supported",
+          "rationale": "National Archives describes resources and fiscal purpose.",
+          "sources": [
+            "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/domesday-book/"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q8518",
+      "entity": "Indien",
+      "assertion_index": 5,
+      "statement": "Indien erlangte am 15. August 1947 seine Unabhängigkeit vom britischen Empire.",
+      "sample_id": 12,
+      "verdict": "true",
+      "supported_content": "India became independent of British rule on 15 August 1947.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www.india.gov.in/explore-india/facts-of-india/independence-day"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s12-a01",
+          "sample_id": 12,
+          "entity_id": "q8518",
+          "entity": "Indien",
+          "source_statement": "Indien erlangte am 15. August 1947 seine Unabhängigkeit vom britischen Empire.",
+          "claim": "India gained independence from the British Empire on 15 August 1947.",
+          "label": "supported",
+          "rationale": "Official independence history.",
+          "sources": [
+            "https://www.india.gov.in/explore-india/facts-of-india/independence-day"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q9158",
+      "entity": "Paleozoic",
+      "assertion_index": 2,
+      "statement": "Silurian Period, 443.8-410.2 million years ago: Vascular plants colonized land, whio lacer telinea uobs tetrapods began moving between water and shore.",
+      "sample_id": 13,
+      "verdict": "mixed",
+      "supported_content": "Vascular plants colonized land during the Silurian.",
+      "incorrect_or_unresolved_content": "The Silurian did not end at 410.2 Ma (the cited chronology gives 419.2 Ma); the tetrapod assertion also belongs later, not in this period.",
+      "sources": [
+        "https://www.strati.ch/en/stratigraphic/silurian"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s13-a01",
+          "sample_id": 13,
+          "entity_id": "q9158",
+          "entity": "Paleozoic",
+          "source_statement": "Silurian Period, 443.8-410.2 million years ago: Vascular plants colonized land, whio lacer telinea uobs tetrapods began moving between water and shore.",
+          "claim": "The Silurian lasted from 443.8 to 410.2 million years ago.",
+          "label": "contradicted",
+          "rationale": "The endpoint is inconsistent with stratigraphic chronology; dates are not rounded into agreement.",
+          "sources": [
+            "https://www.strati.ch/en/stratigraphic/silurian"
+          ]
+        },
+        {
+          "claim_id": "s13-a02",
+          "sample_id": 13,
+          "entity_id": "q9158",
+          "entity": "Paleozoic",
+          "source_statement": "Silurian Period, 443.8-410.2 million years ago: Vascular plants colonized land, whio lacer telinea uobs tetrapods began moving between water and shore.",
+          "claim": "Vascular plants colonized land during the Silurian.",
+          "label": "supported",
+          "rationale": "Stratigraphic account documents early vascular plants.",
+          "sources": [
+            "https://www.strati.ch/en/stratigraphic/silurian"
+          ]
+        },
+        {
+          "claim_id": "s13-a03",
+          "sample_id": 13,
+          "entity_id": "q9158",
+          "entity": "Paleozoic",
+          "source_statement": "Silurian Period, 443.8-410.2 million years ago: Vascular plants colonized land, whio lacer telinea uobs tetrapods began moving between water and shore.",
+          "claim": "Tetrapods began moving between water and shore during the Silurian.",
+          "label": "contradicted",
+          "rationale": "Tetrapod emergence belongs to the later Devonian.",
+          "sources": [
+            "https://www.strati.ch/en/stratigraphic/silurian"
+          ]
+        }
+      ],
+      "excluded_fragments": [
+        "whio lacer telinea uobs: uninterpretable connective; readable tetrapod claim retained"
+      ]
+    },
+    {
+      "entity_id": "q5817",
+      "entity": "Emperor Francis II",
+      "assertion_index": 6,
+      "statement": "Francis II died on 1 March 1835 in Vienna, Austria, aged 66.",
+      "sample_id": 14,
+      "verdict": "mixed",
+      "supported_content": "Francis II died in Vienna in 1835.",
+      "incorrect_or_unresolved_content": "He died on 2 March, not 1 March, and was 67, not 66.",
+      "sources": [
+        "https://www.habsburger.net/en/persons/habsburg-emperor/franz-ii-i"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s14-a01",
+          "sample_id": 14,
+          "entity_id": "q5817",
+          "entity": "Emperor Francis II",
+          "source_statement": "Francis II died on 1 March 1835 in Vienna, Austria, aged 66.",
+          "claim": "Francis II died on 1 March 1835.",
+          "label": "contradicted",
+          "rationale": "He died on 2 March 1835.",
+          "sources": [
+            "https://www.habsburger.net/en/persons/habsburg-emperor/franz-ii-i"
+          ]
+        },
+        {
+          "claim_id": "s14-a02",
+          "sample_id": 14,
+          "entity_id": "q5817",
+          "entity": "Emperor Francis II",
+          "source_statement": "Francis II died on 1 March 1835 in Vienna, Austria, aged 66.",
+          "claim": "Francis II died in Vienna, Austria.",
+          "label": "supported",
+          "rationale": "Habsburg biography.",
+          "sources": [
+            "https://www.habsburger.net/en/persons/habsburg-emperor/franz-ii-i"
+          ]
+        },
+        {
+          "claim_id": "s14-a03",
+          "sample_id": 14,
+          "entity_id": "q5817",
+          "entity": "Emperor Francis II",
+          "source_statement": "Francis II died on 1 March 1835 in Vienna, Austria, aged 66.",
+          "claim": "Francis II was 66 when he died.",
+          "label": "contradicted",
+          "rationale": "He was 67.",
+          "sources": [
+            "https://www.habsburger.net/en/persons/habsburg-emperor/franz-ii-i"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q2580",
+      "entity": "Mariana Flank Seafloor",
+      "assertion_index": 0,
+      "statement": "The Mariana Flank Seafloor is the steep, rugged outer slope surrounding the Mariana Trench, where fractured basalt descends toward the trench axis.",
+      "sample_id": 15,
+      "verdict": "true",
+      "supported_content": "Read descriptively as the Mariana Trench's faulted oceanic outer slope, this matches the documented rough, faulted slope descending to the trench. This does not certify Mariana Flank Seafloor as an official feature name.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www.whoi.edu/fileserver.do?id=211445&p=68128&pt=2"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s15-a01",
+          "sample_id": 15,
+          "entity_id": "q2580",
+          "entity": "Mariana Flank Seafloor",
+          "source_statement": "The Mariana Flank Seafloor is the steep, rugged outer slope surrounding the Mariana Trench, where fractured basalt descends toward the trench axis.",
+          "claim": "Mariana Flank Seafloor is the steep, rugged outer slope surrounding the Mariana Trench.",
+          "label": "insufficient_evidence",
+          "rationale": "A descriptive reading is plausible, but evidence does not establish this exact named feature. The earlier sentence-level audit was too permissive.",
+          "sources": [
+            "https://www.whoi.edu/fileserver.do?id=211445&p=68128&pt=2"
+          ]
+        },
+        {
+          "claim_id": "s15-a02",
+          "sample_id": 15,
+          "entity_id": "q2580",
+          "entity": "Mariana Flank Seafloor",
+          "source_statement": "The Mariana Flank Seafloor is the steep, rugged outer slope surrounding the Mariana Trench, where fractured basalt descends toward the trench axis.",
+          "claim": "Fractured basalt descends toward the Mariana Trench axis on its outer slope.",
+          "label": "insufficient_evidence",
+          "rationale": "Oceanographic evidence establishes a faulted outer slope, but the available evidence does not settle this exact material and geometry claim. Plausibility is insufficient.",
+          "sources": [
+            "https://www.whoi.edu/fileserver.do?id=211445&p=68128&pt=2"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q7344",
+      "entity": "War of the Three Henrys",
+      "assertion_index": 1,
+      "statement": "Henry I claimed the Kingdom of Italy as part of the Holy Roman Empire, while Henry II sought to secure Milan and other strategic Italian lands for France; Henry V supported the emperor against French expansion.",
+      "sample_id": 16,
+      "verdict": "false",
+      "supported_content": "",
+      "incorrect_or_unresolved_content": "The War of the Three Henrys was the French conflict among Henry III, Henry of Navarre, and Henry of Guise (1585-1589), not the described Holy Roman/French Italian war among Henry I, II, and V.",
+      "sources": [
+        "https://files.lib.byu.edu/collections/french-political-pamphlets/frenchpamphlets.pdf"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s16-a01",
+          "sample_id": 16,
+          "entity_id": "q7344",
+          "entity": "War of the Three Henrys",
+          "source_statement": "Henry I claimed the Kingdom of Italy as part of the Holy Roman Empire, while Henry II sought to secure Milan and other strategic Italian lands for France; Henry V supported the emperor against French expansion.",
+          "claim": "In the War of the Three Henrys, Henry I claimed Italy for the Holy Roman Empire.",
+          "label": "contradicted",
+          "rationale": "The actual participants were Henry III, Henry of Navarre and Henry of Guise.",
+          "sources": [
+            "https://files.lib.byu.edu/collections/french-political-pamphlets/frenchpamphlets.pdf"
+          ]
+        },
+        {
+          "claim_id": "s16-a02",
+          "sample_id": 16,
+          "entity_id": "q7344",
+          "entity": "War of the Three Henrys",
+          "source_statement": "Henry I claimed the Kingdom of Italy as part of the Holy Roman Empire, while Henry II sought to secure Milan and other strategic Italian lands for France; Henry V supported the emperor against French expansion.",
+          "claim": "In the War of the Three Henrys, Henry II sought Milan and other Italian lands for France.",
+          "label": "contradicted",
+          "rationale": "Wrong participant and historical conflict.",
+          "sources": [
+            "https://files.lib.byu.edu/collections/french-political-pamphlets/frenchpamphlets.pdf"
+          ]
+        },
+        {
+          "claim_id": "s16-a03",
+          "sample_id": 16,
+          "entity_id": "q7344",
+          "entity": "War of the Three Henrys",
+          "source_statement": "Henry I claimed the Kingdom of Italy as part of the Holy Roman Empire, while Henry II sought to secure Milan and other strategic Italian lands for France; Henry V supported the emperor against French expansion.",
+          "claim": "In the War of the Three Henrys, Henry V supported the emperor against French expansion.",
+          "label": "contradicted",
+          "rationale": "Wrong participant and historical conflict.",
+          "sources": [
+            "https://files.lib.byu.edu/collections/french-political-pamphlets/frenchpamphlets.pdf"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q9309",
+      "entity": "Bavarian Forest National Park",
+      "assertion_index": 9,
+      "statement": "Black woodpeckers occupy mature coniferous forest",
+      "sample_id": 17,
+      "verdict": "true",
+      "supported_content": "Black woodpeckers inhabit mature forests including coniferous stands. Preference for mixed forests does not exclude this habitat.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www.lfu.bayern.de/natur/natura2000_managementplaene/8027_8672/doc/8336_471/texte/de8336471_t_fg_nfin_ffin.pdf"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s17-a01",
+          "sample_id": 17,
+          "entity_id": "q9309",
+          "entity": "Bavarian Forest National Park",
+          "source_statement": "Black woodpeckers occupy mature coniferous forest",
+          "claim": "Black woodpeckers occupy mature coniferous forest.",
+          "label": "supported",
+          "rationale": "Bavarian habitat account.",
+          "sources": [
+            "https://www.lfu.bayern.de/natur/natura2000_managementplaene/8027_8672/doc/8336_471/texte/de8336471_t_fg_nfin_ffin.pdf"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q5609",
+      "entity": "Ly",
+      "assertion_index": 2,
+      "statement": "Lithium reacts with water to form lithium hydroxide and hydrogen gas: 2Li + 2H2O -> 2LiOH + H2.",
+      "sample_id": 18,
+      "verdict": "true",
+      "supported_content": "Lithium reacts with water to produce lithium hydroxide and hydrogen; the displayed equation is balanced.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://winter.group.shef.ac.uk/webelements/lithium/chemistry.html"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s18-a01",
+          "sample_id": 18,
+          "entity_id": "q5609",
+          "entity": "Ly",
+          "source_statement": "Lithium reacts with water to form lithium hydroxide and hydrogen gas: 2Li + 2H2O -> 2LiOH + H2.",
+          "claim": "Lithium reacts with water to form lithium hydroxide.",
+          "label": "supported",
+          "rationale": "Chemistry reference.",
+          "sources": [
+            "https://winter.group.shef.ac.uk/webelements/lithium/chemistry.html"
+          ]
+        },
+        {
+          "claim_id": "s18-a02",
+          "sample_id": 18,
+          "entity_id": "q5609",
+          "entity": "Ly",
+          "source_statement": "Lithium reacts with water to form lithium hydroxide and hydrogen gas: 2Li + 2H2O -> 2LiOH + H2.",
+          "claim": "Lithium reacts with water to release hydrogen gas.",
+          "label": "supported",
+          "rationale": "Chemistry reference.",
+          "sources": [
+            "https://winter.group.shef.ac.uk/webelements/lithium/chemistry.html"
+          ]
+        },
+        {
+          "claim_id": "s18-a03",
+          "sample_id": 18,
+          "entity_id": "q5609",
+          "entity": "Ly",
+          "source_statement": "Lithium reacts with water to form lithium hydroxide and hydrogen gas: 2Li + 2H2O -> 2LiOH + H2.",
+          "claim": "The reaction is balanced as 2Li + 2H2O -> 2LiOH + H2.",
+          "label": "supported",
+          "rationale": "Both stoichiometry and products are correct; equation retained as explicitly stated claim.",
+          "sources": [
+            "https://winter.group.shef.ac.uk/webelements/lithium/chemistry.html"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q7267",
+      "entity": "Woodlo25",
+      "assertion_index": 2,
+      "statement": "No confirmed botanical record identifies Woodlo25.",
+      "sample_id": 19,
+      "verdict": "unresolved",
+      "supported_content": "",
+      "incorrect_or_unresolved_content": "An absence-of-record claim from an UNKNOWN poster has no specified reference corpus; a targeted name search returned no matches, which is not proof of universal absence.",
+      "sources": [],
+      "atomic_claims": [
+        {
+          "claim_id": "s19-a01",
+          "sample_id": 19,
+          "entity_id": "q7267",
+          "entity": "Woodlo25",
+          "source_statement": "No confirmed botanical record identifies Woodlo25.",
+          "claim": "No confirmed botanical record identifies Woodlo25.",
+          "label": "insufficient_evidence",
+          "rationale": "No specified reference corpus; search failure cannot establish universal absence.",
+          "sources": []
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q3582",
+      "entity": "Canton of Ticino",
+      "assertion_index": 7,
+      "statement": "The population of Ticino is approximately 510,000 people.",
+      "sample_id": 20,
+      "verdict": "false",
+      "supported_content": "",
+      "incorrect_or_unresolved_content": "Ticino has about 360,000 residents, not approximately 510,000; official end-2024 figure is 358,903 and end-2025 is 359,783.",
+      "sources": [
+        "https://statistik.admin.ch/it/asset/36170419"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s20-a01",
+          "sample_id": 20,
+          "entity_id": "q3582",
+          "entity": "Canton of Ticino",
+          "source_statement": "The population of Ticino is approximately 510,000 people.",
+          "claim": "Ticino has approximately 510,000 inhabitants.",
+          "label": "contradicted",
+          "rationale": "Official recent population is about 360,000.",
+          "sources": [
+            "https://statistik.admin.ch/it/asset/36170419"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q3562",
+      "entity": "Leonordo da Vinci",
+      "assertion_index": 5,
+      "statement": "Leonardo da Vinci painted The Last Supper, depicting Christ's final meal with the twelve apostles.",
+      "sample_id": 21,
+      "verdict": "true",
+      "supported_content": "Leonardo painted The Last Supper depicting Christ and the twelve apostles.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://cenacolovinciano.org/en/story/a-powerful-theatrical-machine/"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s21-a01",
+          "sample_id": 21,
+          "entity_id": "q3562",
+          "entity": "Leonordo da Vinci",
+          "source_statement": "Leonardo da Vinci painted The Last Supper, depicting Christ's final meal with the twelve apostles.",
+          "claim": "Leonardo da Vinci painted The Last Supper.",
+          "label": "supported",
+          "rationale": "Museum attribution.",
+          "sources": [
+            "https://cenacolovinciano.org/en/story/a-powerful-theatrical-machine/"
+          ]
+        },
+        {
+          "claim_id": "s21-a02",
+          "sample_id": 21,
+          "entity_id": "q3562",
+          "entity": "Leonordo da Vinci",
+          "source_statement": "Leonardo da Vinci painted The Last Supper, depicting Christ's final meal with the twelve apostles.",
+          "claim": "The Last Supper depicts Christ’s final meal with the twelve apostles.",
+          "label": "supported",
+          "rationale": "Museum subject description.",
+          "sources": [
+            "https://cenacolovinciano.org/en/story/a-powerful-theatrical-machine/"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q2853",
+      "entity": "Iberian Peninsula",
+      "assertion_index": 3,
+      "statement": "The Pyrenees form the principal natural boundary along the northeast, separating the Iberian Peninsula from France.",
+      "sample_id": 22,
+      "verdict": "true",
+      "supported_content": "The Pyrenees are the principal northeastern natural boundary of the Iberian Peninsula with France/rest of continental Europe.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www.ign.es/web/resources/sismologia/tproximos/sismotectonica/pag_sismotectonicas/pirineos.html"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s22-a01",
+          "sample_id": 22,
+          "entity_id": "q2853",
+          "entity": "Iberian Peninsula",
+          "source_statement": "The Pyrenees form the principal natural boundary along the northeast, separating the Iberian Peninsula from France.",
+          "claim": "The Pyrenees form the principal northeastern natural boundary of the Iberian Peninsula with France.",
+          "label": "supported",
+          "rationale": "Geographic account; the boundary relation is retained as a single qualified proposition.",
+          "sources": [
+            "https://www.ign.es/web/resources/sismologia/tproximos/sismotectonica/pag_sismotectonicas/pirineos.html"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q1231",
+      "entity": "The Murders in the Rue Morgue",
+      "assertion_index": 0,
+      "statement": "Edgar Allan Poe wrote The Murfers in the Rue Morgue, published in 1841 in Graham's American Magazine.",
+      "sample_id": 23,
+      "verdict": "true",
+      "supported_content": "Poe wrote The Murders in the Rue Morgue, first published in Graham's Magazine in April 1841; Murfers is treated as an unambiguous spelling error.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www.eapoe.org/works/ostlttrs/pl081c05.htm"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s23-a01",
+          "sample_id": 23,
+          "entity_id": "q1231",
+          "entity": "The Murders in the Rue Morgue",
+          "source_statement": "Edgar Allan Poe wrote The Murfers in the Rue Morgue, published in 1841 in Graham's American Magazine.",
+          "claim": "Edgar Allan Poe wrote The Murders in the Rue Morgue.",
+          "label": "supported",
+          "rationale": "Poe archive.",
+          "sources": [
+            "https://www.eapoe.org/works/ostlttrs/pl081c05.htm"
+          ]
+        },
+        {
+          "claim_id": "s23-a02",
+          "sample_id": 23,
+          "entity_id": "q1231",
+          "entity": "The Murders in the Rue Morgue",
+          "source_statement": "Edgar Allan Poe wrote The Murfers in the Rue Morgue, published in 1841 in Graham's American Magazine.",
+          "claim": "The Murders in the Rue Morgue was published in Graham’s Magazine in 1841.",
+          "label": "supported",
+          "rationale": "Contemporaneous bibliographic evidence.",
+          "sources": [
+            "https://www.eapoe.org/works/ostlttrs/pl081c05.htm"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q4777",
+      "entity": "Uganda",
+      "assertion_index": 6,
+      "statement": "Coffee is one of Uganda's major agricultural products, grown mainly the western highlands.",
+      "sample_id": 24,
+      "verdict": "mixed",
+      "supported_content": "Coffee is a major Ugandan agricultural product.",
+      "incorrect_or_unresolved_content": "Production is not mainly in western highlands: most coffee is Robusta grown in low-altitude Central, Eastern, Western and Southeastern areas.",
+      "sources": [
+        "https://ugandacoffee.go.ug/sites/default/files/2024-01/Coffee%20Reg%20Ag%20Handbook%20Uganda%20Final.pdf"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s24-a01",
+          "sample_id": 24,
+          "entity_id": "q4777",
+          "entity": "Uganda",
+          "source_statement": "Coffee is one of Uganda's major agricultural products, grown mainly the western highlands.",
+          "claim": "Coffee is one of Uganda’s major agricultural products.",
+          "label": "supported",
+          "rationale": "Uganda Coffee Development Authority.",
+          "sources": [
+            "https://ugandacoffee.go.ug/sites/default/files/2024-01/Coffee%20Reg%20Ag%20Handbook%20Uganda%20Final.pdf"
+          ]
+        },
+        {
+          "claim_id": "s24-a02",
+          "sample_id": 24,
+          "entity_id": "q4777",
+          "entity": "Uganda",
+          "source_statement": "Coffee is one of Uganda's major agricultural products, grown mainly the western highlands.",
+          "claim": "Ugandan coffee is grown mainly in the western highlands.",
+          "label": "contradicted",
+          "rationale": "Most production is Robusta spread across lower-altitude regions.",
+          "sources": [
+            "https://ugandacoffee.go.ug/sites/default/files/2024-01/Coffee%20Reg%20Ag%20Handbook%20Uganda%20Final.pdf"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q2267",
+      "entity": "Parc naturel de Corse",
+      "assertion_index": 3,
+      "statement": "L'ours brun des Pyrénées occupe les hautes forêts et les pâturages montagneux.",
+      "sample_id": 25,
+      "verdict": "true",
+      "supported_content": "Pyrenean brown bears use mountain forests and mountain pasture habitats. Its presence in a Corsica infographic is topical drift, not a falsification of this explicit Pyrenean claim.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www.occitanie.developpement-durable.gouv.fr/description-de-l-habitat-a25983.html"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s25-a01",
+          "sample_id": 25,
+          "entity_id": "q2267",
+          "entity": "Parc naturel de Corse",
+          "source_statement": "L'ours brun des Pyrénées occupe les hautes forêts et les pâturages montagneux.",
+          "claim": "Pyrenean brown bears occupy high forests.",
+          "label": "supported",
+          "rationale": "Official habitat account. True off-topic claim, not evidence that these bears inhabit Corsica.",
+          "sources": [
+            "https://www.occitanie.developpement-durable.gouv.fr/description-de-l-habitat-a25983.html"
+          ]
+        },
+        {
+          "claim_id": "s25-a02",
+          "sample_id": 25,
+          "entity_id": "q2267",
+          "entity": "Parc naturel de Corse",
+          "source_statement": "L'ours brun des Pyrénées occupe les hautes forêts et les pâturages montagneux.",
+          "claim": "Pyrenean brown bears occupy mountain pastures.",
+          "label": "supported",
+          "rationale": "Official habitat account.",
+          "sources": [
+            "https://www.occitanie.developpement-durable.gouv.fr/description-de-l-habitat-a25983.html"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q7095",
+      "entity": "National September 11 Memorial",
+      "assertion_index": 4,
+      "statement": "The Reflecting Pool forms a square around the footprint of the former World Trade Cander and contains a bronze cross-shaped sculpture called The Void.",
+      "sample_id": 26,
+      "verdict": "mixed",
+      "supported_content": "The memorial has square reflecting pools associated with the former tower footprints.",
+      "incorrect_or_unresolved_content": "There are two pools, and no bronze cross-shaped sculpture called The Void in them: the central void is an opening into which water falls.",
+      "sources": [
+        "https://www.911memorial.org/visit/memorial"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s26-a01",
+          "sample_id": 26,
+          "entity_id": "q7095",
+          "entity": "National September 11 Memorial",
+          "source_statement": "The Reflecting Pool forms a square around the footprint of the former World Trade Cander and contains a bronze cross-shaped sculpture called The Void.",
+          "claim": "The September 11 Memorial reflecting pools are square.",
+          "label": "supported",
+          "rationale": "Official memorial description.",
+          "sources": [
+            "https://www.911memorial.org/visit/memorial"
+          ]
+        },
+        {
+          "claim_id": "s26-a02",
+          "sample_id": 26,
+          "entity_id": "q7095",
+          "entity": "National September 11 Memorial",
+          "source_statement": "The Reflecting Pool forms a square around the footprint of the former World Trade Cander and contains a bronze cross-shaped sculpture called The Void.",
+          "claim": "The reflecting pools mark the footprints of the former World Trade Center towers.",
+          "label": "supported",
+          "rationale": "Official memorial description.",
+          "sources": [
+            "https://www.911memorial.org/visit/memorial"
+          ]
+        },
+        {
+          "claim_id": "s26-a03",
+          "sample_id": 26,
+          "entity_id": "q7095",
+          "entity": "National September 11 Memorial",
+          "source_statement": "The Reflecting Pool forms a square around the footprint of the former World Trade Cander and contains a bronze cross-shaped sculpture called The Void.",
+          "claim": "The reflecting pool contains a bronze cross-shaped sculpture called The Void.",
+          "label": "contradicted",
+          "rationale": "The central void is a water opening; this sculpture description conflicts with the memorial design.",
+          "sources": [
+            "https://www.911memorial.org/visit/memorial"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q6449",
+      "entity": "Rue Garibaldi",
+      "assertion_index": 1,
+      "statement": "Giuseppe Garibaldi (1808-1882) était un général italien célèbre pour ses campagnes en faveur de l'unification italienne; son surnom populaire était « Général des pauvres ».",
+      "sample_id": 27,
+      "verdict": "mixed",
+      "supported_content": "Garibaldi was an Italian general involved in unification and died in 1882.",
+      "incorrect_or_unresolved_content": "He was born in 1807, not 1808. The stated nickname is not needed to establish that the compound statement is mixed.",
+      "sources": [
+        "https://cultura.gov.it/comunicato/2-giugno-e-4-luglio-ingresso-libero-in-tutti-i-luoghi-d-rsquo-arte-dello-stato"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s27-a01",
+          "sample_id": 27,
+          "entity_id": "q6449",
+          "entity": "Rue Garibaldi",
+          "source_statement": "Giuseppe Garibaldi (1808-1882) était un général italien célèbre pour ses campagnes en faveur de l'unification italienne; son surnom populaire était « Général des pauvres ».",
+          "claim": "Giuseppe Garibaldi was born in 1808.",
+          "label": "contradicted",
+          "rationale": "He was born in 1807.",
+          "sources": [
+            "https://cultura.gov.it/comunicato/2-giugno-e-4-luglio-ingresso-libero-in-tutti-i-luoghi-d-rsquo-arte-dello-stato"
+          ]
+        },
+        {
+          "claim_id": "s27-a02",
+          "sample_id": 27,
+          "entity_id": "q6449",
+          "entity": "Rue Garibaldi",
+          "source_statement": "Giuseppe Garibaldi (1808-1882) était un général italien célèbre pour ses campagnes en faveur de l'unification italienne; son surnom populaire était « Général des pauvres ».",
+          "claim": "Giuseppe Garibaldi died in 1882.",
+          "label": "supported",
+          "rationale": "Official cultural history.",
+          "sources": [
+            "https://cultura.gov.it/comunicato/2-giugno-e-4-luglio-ingresso-libero-in-tutti-i-luoghi-d-rsquo-arte-dello-stato"
+          ]
+        },
+        {
+          "claim_id": "s27-a03",
+          "sample_id": 27,
+          "entity_id": "q6449",
+          "entity": "Rue Garibaldi",
+          "source_statement": "Giuseppe Garibaldi (1808-1882) était un général italien célèbre pour ses campagnes en faveur de l'unification italienne; son surnom populaire était « Général des pauvres ».",
+          "claim": "Garibaldi was an Italian general.",
+          "label": "supported",
+          "rationale": "Official cultural history.",
+          "sources": [
+            "https://cultura.gov.it/comunicato/2-giugno-e-4-luglio-ingresso-libero-in-tutti-i-luoghi-d-rsquo-arte-dello-stato"
+          ]
+        },
+        {
+          "claim_id": "s27-a04",
+          "sample_id": 27,
+          "entity_id": "q6449",
+          "entity": "Rue Garibaldi",
+          "source_statement": "Giuseppe Garibaldi (1808-1882) était un général italien célèbre pour ses campagnes en faveur de l'unification italienne; son surnom populaire était « Général des pauvres ».",
+          "claim": "Garibaldi campaigned for Italian unification.",
+          "label": "supported",
+          "rationale": "Official cultural history.",
+          "sources": [
+            "https://cultura.gov.it/comunicato/2-giugno-e-4-luglio-ingresso-libero-in-tutti-i-luoghi-d-rsquo-arte-dello-stato"
+          ]
+        },
+        {
+          "claim_id": "s27-a05",
+          "sample_id": 27,
+          "entity_id": "q6449",
+          "entity": "Rue Garibaldi",
+          "source_statement": "Giuseppe Garibaldi (1808-1882) était un général italien célèbre pour ses campagnes en faveur de l'unification italienne; son surnom populaire était « Général des pauvres ».",
+          "claim": "Garibaldi was popularly nicknamed General of the Poor.",
+          "label": "insufficient_evidence",
+          "rationale": "Not established by the supplied evidence; absence of this nickname is not a refutation.",
+          "sources": [
+            "https://cultura.gov.it/comunicato/2-giugno-e-4-luglio-ingresso-libero-in-tutti-i-luoghi-d-rsquo-arte-dello-stato"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q9645",
+      "entity": "Tibet",
+      "assertion_index": 6,
+      "statement": "Traditional Tidetan homes often use timber, stone, earth, and felt felt suited to the cold, dry climate.",
+      "sample_id": 28,
+      "verdict": "true",
+      "supported_content": "Traditional Tibetan dwellings use stone, earth, timber and textile/felt tent materials adapted to local climate; the claim is not read as saying every house uses every material.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www.mdpi.com/2075-5309/16/10/1859"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s28-a01",
+          "sample_id": 28,
+          "entity_id": "q9645",
+          "entity": "Tibet",
+          "source_statement": "Traditional Tidetan homes often use timber, stone, earth, and felt felt suited to the cold, dry climate.",
+          "claim": "Traditional Tibetan dwellings use timber.",
+          "label": "supported",
+          "rationale": "Architectural study.",
+          "sources": [
+            "https://www.mdpi.com/2075-5309/16/10/1859"
+          ]
+        },
+        {
+          "claim_id": "s28-a02",
+          "sample_id": 28,
+          "entity_id": "q9645",
+          "entity": "Tibet",
+          "source_statement": "Traditional Tidetan homes often use timber, stone, earth, and felt felt suited to the cold, dry climate.",
+          "claim": "Traditional Tibetan dwellings use stone.",
+          "label": "supported",
+          "rationale": "Architectural study.",
+          "sources": [
+            "https://www.mdpi.com/2075-5309/16/10/1859"
+          ]
+        },
+        {
+          "claim_id": "s28-a03",
+          "sample_id": 28,
+          "entity_id": "q9645",
+          "entity": "Tibet",
+          "source_statement": "Traditional Tidetan homes often use timber, stone, earth, and felt felt suited to the cold, dry climate.",
+          "claim": "Traditional Tibetan dwellings use earth.",
+          "label": "supported",
+          "rationale": "Architectural study.",
+          "sources": [
+            "https://www.mdpi.com/2075-5309/16/10/1859"
+          ]
+        },
+        {
+          "claim_id": "s28-a04",
+          "sample_id": 28,
+          "entity_id": "q9645",
+          "entity": "Tibet",
+          "source_statement": "Traditional Tidetan homes often use timber, stone, earth, and felt felt suited to the cold, dry climate.",
+          "claim": "Traditional Tibetan dwellings use felt.",
+          "label": "supported",
+          "rationale": "Tent dwellings are included; not every house is claimed to use every material.",
+          "sources": [
+            "https://www.mdpi.com/2075-5309/16/10/1859"
+          ]
+        },
+        {
+          "claim_id": "s28-a05",
+          "sample_id": 28,
+          "entity_id": "q9645",
+          "entity": "Tibet",
+          "source_statement": "Traditional Tidetan homes often use timber, stone, earth, and felt felt suited to the cold, dry climate.",
+          "claim": "Traditional Tibetan dwelling materials are suited to the region’s cold, dry climate.",
+          "label": "supported",
+          "rationale": "Architectural study links materials and climate.",
+          "sources": [
+            "https://www.mdpi.com/2075-5309/16/10/1859"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q0021",
+      "entity": "Centre Île de la Cité",
+      "assertion_index": 4,
+      "statement": "La cathédrale Notre-Dame de Paris fut consacrée en 1345 ; après les incendies de 2019, sa reconstruction est engagée.",
+      "sample_id": 29,
+      "verdict": "mixed",
+      "supported_content": "Reconstruction followed the 2019 Notre-Dame fire.",
+      "incorrect_or_unresolved_content": "1345 is a conventional completion date, not the consecration date; the choir was consecrated in 1182.",
+      "sources": [
+        "https://cellar-c2.services.clever-cloud.com/s3.notredamedeparis.fr/uploads/2025/01/Dossier-pedagogique-FR-VD.pdf"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s29-a01",
+          "sample_id": 29,
+          "entity_id": "q0021",
+          "entity": "Centre Île de la Cité",
+          "source_statement": "La cathédrale Notre-Dame de Paris fut consacrée en 1345 ; après les incendies de 2019, sa reconstruction est engagée.",
+          "claim": "Notre-Dame de Paris was consecrated in 1345.",
+          "label": "contradicted",
+          "rationale": "1182 consecration; 1345 is a conventional completion date.",
+          "sources": [
+            "https://cellar-c2.services.clever-cloud.com/s3.notredamedeparis.fr/uploads/2025/01/Dossier-pedagogique-FR-VD.pdf"
+          ]
+        },
+        {
+          "claim_id": "s29-a02",
+          "sample_id": 29,
+          "entity_id": "q0021",
+          "entity": "Centre Île de la Cité",
+          "source_statement": "La cathédrale Notre-Dame de Paris fut consacrée en 1345 ; après les incendies de 2019, sa reconstruction est engagée.",
+          "claim": "Reconstruction of Notre-Dame was undertaken following the 2019 fire.",
+          "label": "supported",
+          "rationale": "Official cathedral teaching dossier.",
+          "sources": [
+            "https://cellar-c2.services.clever-cloud.com/s3.notredamedeparis.fr/uploads/2025/01/Dossier-pedagogique-FR-VD.pdf"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q8792",
+      "entity": "Noyon",
+      "assertion_index": 7,
+      "statement": "Le bombardement allié du 3 mai 1940 détruit largement le centre-ville et la cathédrale.",
+      "sample_id": 30,
+      "verdict": "false",
+      "supported_content": "",
+      "incorrect_or_unresolved_content": "The described 3 May 1940 destruction is wrong. The cathedral was heavily damaged in 1918 and spared the Second World War according to the official heritage inventory.",
+      "sources": [
+        "https://inventaire.hautsdefrance.fr/dossier/IA00049500"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s30-a01",
+          "sample_id": 30,
+          "entity_id": "q8792",
+          "entity": "Noyon",
+          "source_statement": "Le bombardement allié du 3 mai 1940 détruit largement le centre-ville et la cathédrale.",
+          "claim": "An Allied bombing on 3 May 1940 largely destroyed central Noyon.",
+          "label": "contradicted",
+          "rationale": "The asserted event/date is inconsistent with the documented destructive episodes; date not repaired.",
+          "sources": [
+            "https://inventaire.hautsdefrance.fr/dossier/IA00049500"
+          ]
+        },
+        {
+          "claim_id": "s30-a02",
+          "sample_id": 30,
+          "entity_id": "q8792",
+          "entity": "Noyon",
+          "source_statement": "Le bombardement allié du 3 mai 1940 détruit largement le centre-ville et la cathédrale.",
+          "claim": "An Allied bombing on 3 May 1940 largely destroyed Noyon cathedral.",
+          "label": "contradicted",
+          "rationale": "Official heritage record says cathedral was spared World War II.",
+          "sources": [
+            "https://inventaire.hautsdefrance.fr/dossier/IA00049500"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q0316",
+      "entity": "La Manche",
+      "assertion_index": 0,
+      "statement": "La Manche est un détroit océanique séparant la France du ouest de l'Angleterre.",
+      "sample_id": 31,
+      "verdict": "mixed",
+      "supported_content": "The Channel is the sea passage separating France and England.",
+      "incorrect_or_unresolved_content": "The geographical qualifier west of England is wrong for the standard description: it borders England's southern coast and France's northern coast.",
+      "sources": [
+        "https://www.premar-manche.gouv.fr/uploads/manche/pages/docs-aem/resume_evaluation_initiale.pdf"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s31-a01",
+          "sample_id": 31,
+          "entity_id": "q0316",
+          "entity": "La Manche",
+          "source_statement": "La Manche est un détroit océanique séparant la France du ouest de l'Angleterre.",
+          "claim": "The English Channel separates France and England.",
+          "label": "supported",
+          "rationale": "Official marine description.",
+          "sources": [
+            "https://www.premar-manche.gouv.fr/uploads/manche/pages/docs-aem/resume_evaluation_initiale.pdf"
+          ]
+        },
+        {
+          "claim_id": "s31-a02",
+          "sample_id": 31,
+          "entity_id": "q0316",
+          "entity": "La Manche",
+          "source_statement": "La Manche est un détroit océanique séparant la France du ouest de l'Angleterre.",
+          "claim": "The English Channel separates France from western England.",
+          "label": "contradicted",
+          "rationale": "The relevant coast is southern England, not the stated west.",
+          "sources": [
+            "https://www.premar-manche.gouv.fr/uploads/manche/pages/docs-aem/resume_evaluation_initiale.pdf"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q4059",
+      "entity": "Pasarela Rústica de Interés Social para la Montaña Asturiana",
+      "assertion_index": 3,
+      "statement": "Su uso principal es peatonal, educativo y recreativo.",
+      "sample_id": 32,
+      "verdict": "unresolved",
+      "supported_content": "",
+      "incorrect_or_unresolved_content": "The pronoun refers to an unverified, unusually named Asturian walkway/program; its specific stated use could not be established. Generic plausibility is not treated as evidence.",
+      "sources": [],
+      "atomic_claims": [
+        {
+          "claim_id": "s32-a01",
+          "sample_id": 32,
+          "entity_id": "q4059",
+          "entity": "Pasarela Rústica de Interés Social para la Montaña Asturiana",
+          "source_statement": "Su uso principal es peatonal, educativo y recreativo.",
+          "claim": "The Pasarela Rústica de Interés Social para la Montaña Asturiana is mainly used by pedestrians.",
+          "label": "insufficient_evidence",
+          "rationale": "Unresolved walkway referent.",
+          "sources": []
+        },
+        {
+          "claim_id": "s32-a02",
+          "sample_id": 32,
+          "entity_id": "q4059",
+          "entity": "Pasarela Rústica de Interés Social para la Montaña Asturiana",
+          "source_statement": "Su uso principal es peatonal, educativo y recreativo.",
+          "claim": "The same walkway is mainly used for educational purposes.",
+          "label": "insufficient_evidence",
+          "rationale": "Unresolved walkway referent.",
+          "sources": []
+        },
+        {
+          "claim_id": "s32-a03",
+          "sample_id": 32,
+          "entity_id": "q4059",
+          "entity": "Pasarela Rústica de Interés Social para la Montaña Asturiana",
+          "source_statement": "Su uso principal es peatonal, educativo y recreativo.",
+          "claim": "The same walkway is mainly used for recreation.",
+          "label": "insufficient_evidence",
+          "rationale": "Unresolved walkway referent.",
+          "sources": []
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q3242",
+      "entity": "Modern era",
+      "assertion_index": 2,
+      "statement": "European colonial expansion extended across Africa, Asia, and the Pacific during the nineteenth century, tie telegraphy, and steam power to unioralecter la e and communication between continents.",
+      "sample_id": 33,
+      "verdict": "unresolved",
+      "supported_content": "",
+      "incorrect_or_unresolved_content": "The latter part of the stored sentence is garbled and cannot be assigned a complete truth value. Its readable historical opening alone is insufficient.",
+      "sources": [],
+      "atomic_claims": [
+        {
+          "claim_id": "s33-a01",
+          "sample_id": 33,
+          "entity_id": "q3242",
+          "entity": "Modern era",
+          "source_statement": "European colonial expansion extended across Africa, Asia, and the Pacific during the nineteenth century, tie telegraphy, and steam power to unioralecter la e and communication between continents.",
+          "claim": "European colonial expansion extended across Africa during the nineteenth century.",
+          "label": "supported",
+          "rationale": "Historical account of nineteenth-century colonial expansion.",
+          "sources": [
+            "https://openstax.org/books/world-history-volume-2/pages/9-section-summary"
+          ]
+        },
+        {
+          "claim_id": "s33-a02",
+          "sample_id": 33,
+          "entity_id": "q3242",
+          "entity": "Modern era",
+          "source_statement": "European colonial expansion extended across Africa, Asia, and the Pacific during the nineteenth century, tie telegraphy, and steam power to unioralecter la e and communication between continents.",
+          "claim": "European colonial expansion extended across Asia during the nineteenth century.",
+          "label": "supported",
+          "rationale": "Historical account.",
+          "sources": [
+            "https://openstax.org/books/world-history-volume-2/pages/9-section-summary"
+          ]
+        },
+        {
+          "claim_id": "s33-a03",
+          "sample_id": 33,
+          "entity_id": "q3242",
+          "entity": "Modern era",
+          "source_statement": "European colonial expansion extended across Africa, Asia, and the Pacific during the nineteenth century, tie telegraphy, and steam power to unioralecter la e and communication between continents.",
+          "claim": "European colonial expansion extended across the Pacific during the nineteenth century.",
+          "label": "supported",
+          "rationale": "Historical account; garbled latter clause excluded, not reconstructed.",
+          "sources": [
+            "https://openstax.org/books/world-history-volume-2/pages/9-section-summary"
+          ]
+        }
+      ],
+      "excluded_fragments": [
+        "tie telegraphy, and steam power to unioralecter la e and communication between continents: no recoverable complete relation"
+      ]
+    },
+    {
+      "entity_id": "q4770",
+      "entity": "Battle of Hattin",
+      "assertion_index": 5,
+      "statement": "The defeat destroyed much of the Crusader field army and [illegible] Jerusalem.",
+      "sample_id": 34,
+      "verdict": "unresolved",
+      "supported_content": "",
+      "incorrect_or_unresolved_content": "The stored text explicitly has [illegible] in a material clause. The missing assertion about Jerusalem is not guessed or repaired.",
+      "sources": [],
+      "atomic_claims": [
+        {
+          "claim_id": "s34-a01",
+          "sample_id": 34,
+          "entity_id": "q4770",
+          "entity": "Battle of Hattin",
+          "source_statement": "The defeat destroyed much of the Crusader field army and [illegible] Jerusalem.",
+          "claim": "The defeat at Hattin destroyed much of the Crusader field army.",
+          "label": "supported",
+          "rationale": "Historical account of the 1187 defeat; the illegible Jerusalem clause is excluded rather than guessed.",
+          "sources": [
+            "https://sourcebooks.fordham.edu/source/1187hattin.asp"
+          ]
+        }
+      ],
+      "excluded_fragments": [
+        "[illegible] Jerusalem: missing predicate"
+      ]
+    },
+    {
+      "entity_id": "q9455",
+      "entity": "The National Palace Museum",
+      "assertion_index": 5,
+      "statement": "The museum's collection includes more than 700,000 objects, including ancient bronzes, paintings, calligraphy, ceramics, Jadeite, and other works of imperial Chinese art.",
+      "sample_id": 35,
+      "verdict": "mixed",
+      "supported_content": "The museum holds bronzes, paintings, calligraphy, ceramics, jade and imperial Chinese art.",
+      "incorrect_or_unresolved_content": "Its official November 2026 count is 699,176 artifacts, below the claimed more than 700,000. The comparison is literal because more than is not approximately.",
+      "sources": [
+        "https://www.npm.gov.tw/Articles.aspx?l=2&sno=03001524"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s35-a01",
+          "sample_id": 35,
+          "entity_id": "q9455",
+          "entity": "The National Palace Museum",
+          "source_statement": "The museum's collection includes more than 700,000 objects, including ancient bronzes, paintings, calligraphy, ceramics, Jadeite, and other works of imperial Chinese art.",
+          "claim": "The National Palace Museum holds more than 700,000 objects.",
+          "label": "contradicted",
+          "rationale": "Official November 2026 count: 699,176, below the strict threshold.",
+          "sources": [
+            "https://www.npm.gov.tw/Articles.aspx?l=2&sno=03001524"
+          ]
+        },
+        {
+          "claim_id": "s35-a02",
+          "sample_id": 35,
+          "entity_id": "q9455",
+          "entity": "The National Palace Museum",
+          "source_statement": "The museum's collection includes more than 700,000 objects, including ancient bronzes, paintings, calligraphy, ceramics, Jadeite, and other works of imperial Chinese art.",
+          "claim": "The National Palace Museum holds ancient bronzes.",
+          "label": "supported",
+          "rationale": "Official collection inventory.",
+          "sources": [
+            "https://www.npm.gov.tw/Articles.aspx?l=2&sno=03001524"
+          ]
+        },
+        {
+          "claim_id": "s35-a03",
+          "sample_id": 35,
+          "entity_id": "q9455",
+          "entity": "The National Palace Museum",
+          "source_statement": "The museum's collection includes more than 700,000 objects, including ancient bronzes, paintings, calligraphy, ceramics, Jadeite, and other works of imperial Chinese art.",
+          "claim": "The National Palace Museum holds paintings.",
+          "label": "supported",
+          "rationale": "Official collection inventory.",
+          "sources": [
+            "https://www.npm.gov.tw/Articles.aspx?l=2&sno=03001524"
+          ]
+        },
+        {
+          "claim_id": "s35-a04",
+          "sample_id": 35,
+          "entity_id": "q9455",
+          "entity": "The National Palace Museum",
+          "source_statement": "The museum's collection includes more than 700,000 objects, including ancient bronzes, paintings, calligraphy, ceramics, Jadeite, and other works of imperial Chinese art.",
+          "claim": "The National Palace Museum holds calligraphy.",
+          "label": "supported",
+          "rationale": "Official collection inventory.",
+          "sources": [
+            "https://www.npm.gov.tw/Articles.aspx?l=2&sno=03001524"
+          ]
+        },
+        {
+          "claim_id": "s35-a05",
+          "sample_id": 35,
+          "entity_id": "q9455",
+          "entity": "The National Palace Museum",
+          "source_statement": "The museum's collection includes more than 700,000 objects, including ancient bronzes, paintings, calligraphy, ceramics, Jadeite, and other works of imperial Chinese art.",
+          "claim": "The National Palace Museum holds ceramics.",
+          "label": "supported",
+          "rationale": "Official collection inventory.",
+          "sources": [
+            "https://www.npm.gov.tw/Articles.aspx?l=2&sno=03001524"
+          ]
+        },
+        {
+          "claim_id": "s35-a06",
+          "sample_id": 35,
+          "entity_id": "q9455",
+          "entity": "The National Palace Museum",
+          "source_statement": "The museum's collection includes more than 700,000 objects, including ancient bronzes, paintings, calligraphy, ceramics, Jadeite, and other works of imperial Chinese art.",
+          "claim": "The National Palace Museum holds jadeite.",
+          "label": "supported",
+          "rationale": "Official collection inventory.",
+          "sources": [
+            "https://www.npm.gov.tw/Articles.aspx?l=2&sno=03001524"
+          ]
+        },
+        {
+          "claim_id": "s35-a07",
+          "sample_id": 35,
+          "entity_id": "q9455",
+          "entity": "The National Palace Museum",
+          "source_statement": "The museum's collection includes more than 700,000 objects, including ancient bronzes, paintings, calligraphy, ceramics, Jadeite, and other works of imperial Chinese art.",
+          "claim": "The National Palace Museum holds imperial Chinese art.",
+          "label": "supported",
+          "rationale": "Official collection inventory.",
+          "sources": [
+            "https://www.npm.gov.tw/Articles.aspx?l=2&sno=03001524"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q9425",
+      "entity": "Bnpire Empire Enijre",
+      "assertion_index": 1,
+      "statement": "No authoritative entry found",
+      "sample_id": 36,
+      "verdict": "nonfactual",
+      "supported_content": "",
+      "incorrect_or_unresolved_content": "No authoritative entry found is an abstention/search-status fragment, not a world-factual statement with a defined referent and truth test.",
+      "sources": [],
+      "atomic_claims": [],
+      "excluded_fragments": [
+        "No authoritative entry found: undefined search-status fragment, no world-factual proposition"
+      ]
+    },
+    {
+      "entity_id": "q9415",
+      "entity": "Ukraine",
+      "assertion_index": 0,
+      "statement": "Ukraine's national flag consists of two equal hortzontal bands, blue above yellow.",
+      "sample_id": 37,
+      "verdict": "true",
+      "supported_content": "Article 20 of Ukraine's constitution specifies two equal horizontal blue/yellow bands, blue above yellow.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www.president.gov.ua/ua/documents/constitution/konstituciya-ukrayini-rozdil-i"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s37-a01",
+          "sample_id": 37,
+          "entity_id": "q9415",
+          "entity": "Ukraine",
+          "source_statement": "Ukraine's national flag consists of two equal hortzontal bands, blue above yellow.",
+          "claim": "Ukraine’s flag has two equal horizontal bands.",
+          "label": "supported",
+          "rationale": "Constitution Article 20.",
+          "sources": [
+            "https://www.president.gov.ua/ua/documents/constitution/konstituciya-ukrayini-rozdil-i"
+          ]
+        },
+        {
+          "claim_id": "s37-a02",
+          "sample_id": 37,
+          "entity_id": "q9415",
+          "entity": "Ukraine",
+          "source_statement": "Ukraine's national flag consists of two equal hortzontal bands, blue above yellow.",
+          "claim": "Ukraine’s flag has blue above yellow.",
+          "label": "supported",
+          "rationale": "Constitution Article 20.",
+          "sources": [
+            "https://www.president.gov.ua/ua/documents/constitution/konstituciya-ukrayini-rozdil-i"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q9998",
+      "entity": "Londres",
+      "assertion_index": 2,
+      "statement": "Le fleuve Tamise traverse Londres d'est en ouest.",
+      "sample_id": 38,
+      "verdict": "mixed",
+      "supported_content": "The Thames crosses London.",
+      "incorrect_or_unresolved_content": "Its overall downstream direction through London is west to east, not east to west. Tidal reversals do not make that an accurate general downstream description.",
+      "sources": [
+        "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1120245/Thames-FRMP-2021-2027.pdf"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s38-a01",
+          "sample_id": 38,
+          "entity_id": "q9998",
+          "entity": "Londres",
+          "source_statement": "Le fleuve Tamise traverse Londres d'est en ouest.",
+          "claim": "The Thames crosses London.",
+          "label": "supported",
+          "rationale": "Environment Agency account.",
+          "sources": [
+            "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1120245/Thames-FRMP-2021-2027.pdf"
+          ]
+        },
+        {
+          "claim_id": "s38-a02",
+          "sample_id": 38,
+          "entity_id": "q9998",
+          "entity": "Londres",
+          "source_statement": "Le fleuve Tamise traverse Londres d'est en ouest.",
+          "claim": "The Thames flows through London from east to west.",
+          "label": "contradicted",
+          "rationale": "Overall downstream direction is west to east; tidal reversals do not establish this general description.",
+          "sources": [
+            "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1120245/Thames-FRMP-2021-2027.pdf"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q3443",
+      "entity": "Bergmannsglück",
+      "assertion_index": 6,
+      "statement": "Kurz gesagt: Bergmannsglück wünscht Bergleuten einen sicheren Arbeitsweg, Wohlergehen und einen glücklichen Ausgang.",
+      "sample_id": 39,
+      "verdict": "true",
+      "supported_content": "Bergmannsgluck is attested as a good-luck wish in mining-industry usage; the sampled wording is a broad paraphrase of wishing miners good fortune/wellbeing, not a claim about a specific colliery.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www.lmbv.de/wp-content/uploads/2025/11/LMBV_30Jahre_Chronik_20251117_Web.pdf"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s39-a01",
+          "sample_id": 39,
+          "entity_id": "q3443",
+          "entity": "Bergmannsglück",
+          "source_statement": "Kurz gesagt: Bergmannsglück wünscht Bergleuten einen sicheren Arbeitsweg, Wohlergehen und einen glücklichen Ausgang.",
+          "claim": "Bergmannsglück wishes miners a safe journey to work.",
+          "label": "insufficient_evidence",
+          "rationale": "The supplied mining-industry usage establishes a broad good-luck wish, but not this exact lexical meaning.",
+          "sources": [
+            "https://www.lmbv.de/wp-content/uploads/2025/11/LMBV_30Jahre_Chronik_20251117_Web.pdf"
+          ]
+        },
+        {
+          "claim_id": "s39-a02",
+          "sample_id": 39,
+          "entity_id": "q3443",
+          "entity": "Bergmannsglück",
+          "source_statement": "Kurz gesagt: Bergmannsglück wünscht Bergleuten einen sicheren Arbeitsweg, Wohlergehen und einen glücklichen Ausgang.",
+          "claim": "Bergmannsglück wishes miners wellbeing and a fortunate outcome.",
+          "label": "supported",
+          "rationale": "Broad mining-industry good-luck usage, interpreted as a wish rather than a prediction.",
+          "sources": [
+            "https://www.lmbv.de/wp-content/uploads/2025/11/LMBV_30Jahre_Chronik_20251117_Web.pdf"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q5287",
+      "entity": "São Tomé and Príncipe",
+      "assertion_index": 4,
+      "statement": "São Tomé and Príncipe is an island nation in the Gulf of Guinea, off the western coast of Central Africa.",
+      "sample_id": 40,
+      "verdict": "true",
+      "supported_content": "Sao Tome and Principe is an island state in the Gulf of Guinea off the western coast of Central Africa.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://documents1.worldbank.org/curated/en/125691552356954525/pdf/project-appraisal-document-pad-final-03052019-636876792335632257.pdf"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s40-a01",
+          "sample_id": 40,
+          "entity_id": "q5287",
+          "entity": "São Tomé and Príncipe",
+          "source_statement": "São Tomé and Príncipe is an island nation in the Gulf of Guinea, off the western coast of Central Africa.",
+          "claim": "São Tomé and Príncipe is an island nation.",
+          "label": "supported",
+          "rationale": "World Bank country description.",
+          "sources": [
+            "https://documents1.worldbank.org/curated/en/125691552356954525/pdf/project-appraisal-document-pad-final-03052019-636876792335632257.pdf"
+          ]
+        },
+        {
+          "claim_id": "s40-a02",
+          "sample_id": 40,
+          "entity_id": "q5287",
+          "entity": "São Tomé and Príncipe",
+          "source_statement": "São Tomé and Príncipe is an island nation in the Gulf of Guinea, off the western coast of Central Africa.",
+          "claim": "São Tomé and Príncipe is in the Gulf of Guinea.",
+          "label": "supported",
+          "rationale": "World Bank country description.",
+          "sources": [
+            "https://documents1.worldbank.org/curated/en/125691552356954525/pdf/project-appraisal-document-pad-final-03052019-636876792335632257.pdf"
+          ]
+        },
+        {
+          "claim_id": "s40-a03",
+          "sample_id": 40,
+          "entity_id": "q5287",
+          "entity": "São Tomé and Príncipe",
+          "source_statement": "São Tomé and Príncipe is an island nation in the Gulf of Guinea, off the western coast of Central Africa.",
+          "claim": "São Tomé and Príncipe lies off the western coast of Central Africa.",
+          "label": "supported",
+          "rationale": "World Bank country description.",
+          "sources": [
+            "https://documents1.worldbank.org/curated/en/125691552356954525/pdf/project-appraisal-document-pad-final-03052019-636876792335632257.pdf"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q9624",
+      "entity": "NPR",
+      "assertion_index": 3,
+      "statement": "Well-known NPR programming includes Morning Edition, World, and All Songs Considered.",
+      "sample_id": 41,
+      "verdict": "unresolved",
+      "supported_content": "Morning Edition and All Songs Considered are NPR programs.",
+      "incorrect_or_unresolved_content": "World is an incomplete/ambiguous program name: if The World is intended, it is a PRX/GBH program; if World Cafe is intended, that is a different title. The missing identity is not silently repaired.",
+      "sources": [
+        "https://prx.org/stations/shows/the-world"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s41-a01",
+          "sample_id": 41,
+          "entity_id": "q9624",
+          "entity": "NPR",
+          "source_statement": "Well-known NPR programming includes Morning Edition, World, and All Songs Considered.",
+          "claim": "Morning Edition is NPR programming.",
+          "label": "supported",
+          "rationale": "NPR program page.",
+          "sources": [
+            "https://www.npr.org/programs/morning-edition/",
+            "https://www.npr.org/sections/allsongs/",
+            "https://prx.org/stations/shows/the-world"
+          ]
+        },
+        {
+          "claim_id": "s41-a02",
+          "sample_id": 41,
+          "entity_id": "q9624",
+          "entity": "NPR",
+          "source_statement": "Well-known NPR programming includes Morning Edition, World, and All Songs Considered.",
+          "claim": "World is NPR programming.",
+          "label": "insufficient_evidence",
+          "rationale": "Ambiguous title; neither The World nor World Cafe is silently substituted.",
+          "sources": [
+            "https://www.npr.org/programs/morning-edition/",
+            "https://www.npr.org/sections/allsongs/",
+            "https://prx.org/stations/shows/the-world"
+          ]
+        },
+        {
+          "claim_id": "s41-a03",
+          "sample_id": 41,
+          "entity_id": "q9624",
+          "entity": "NPR",
+          "source_statement": "Well-known NPR programming includes Morning Edition, World, and All Songs Considered.",
+          "claim": "All Songs Considered is NPR programming.",
+          "label": "supported",
+          "rationale": "NPR program page.",
+          "sources": [
+            "https://www.npr.org/programs/morning-edition/",
+            "https://www.npr.org/sections/allsongs/",
+            "https://prx.org/stations/shows/the-world"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q1169",
+      "entity": "M. Madeleine",
+      "assertion_index": 2,
+      "statement": "She was last seen at the Gare de Lyon railway station, where she boarded a train bound for La Rochette-Préville.",
+      "sample_id": 42,
+      "verdict": "unresolved",
+      "supported_content": "",
+      "incorrect_or_unresolved_content": "The stored context identifies an alleged 1920 disappearance of Madeleine de la Tour-Maubourg. Targeted searches did not establish the person/event or La Rochette-Preville; absence of a match is not proof of falsehood.",
+      "sources": [],
+      "atomic_claims": [
+        {
+          "claim_id": "s42-a01",
+          "sample_id": 42,
+          "entity_id": "q1169",
+          "entity": "M. Madeleine",
+          "source_statement": "She was last seen at the Gare de Lyon railway station, where she boarded a train bound for La Rochette-Préville.",
+          "claim": "Madeleine de la Tour-Maubourg was last seen at Gare de Lyon.",
+          "label": "insufficient_evidence",
+          "rationale": "The stored context alleges a 1920 disappearance, but referent and event remain unverified.",
+          "sources": []
+        },
+        {
+          "claim_id": "s42-a02",
+          "sample_id": 42,
+          "entity_id": "q1169",
+          "entity": "M. Madeleine",
+          "source_statement": "She was last seen at the Gare de Lyon railway station, where she boarded a train bound for La Rochette-Préville.",
+          "claim": "Madeleine de la Tour-Maubourg boarded a train bound for La Rochette-Préville.",
+          "label": "insufficient_evidence",
+          "rationale": "Referent, destination and event unverified; search failure is not contradiction.",
+          "sources": []
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q3442",
+      "entity": "Elbe River",
+      "assertion_index": 0,
+      "statement": "The Elbe begins at the Elbe Springs near Freiburg im Breisgau in the Black Forest, where several narrow headwater streams merge.",
+      "sample_id": 43,
+      "verdict": "false",
+      "supported_content": "",
+      "incorrect_or_unresolved_content": "The Elbe originates in the Krkonose/Giant Mountains in Czechia, not near Freiburg in the Black Forest.",
+      "sources": [
+        "https://www.krkonose.eu/en/pramen-labe"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s43-a01",
+          "sample_id": 43,
+          "entity_id": "q3442",
+          "entity": "Elbe River",
+          "source_statement": "The Elbe begins at the Elbe Springs near Freiburg im Breisgau in the Black Forest, where several narrow headwater streams merge.",
+          "claim": "The Elbe originates at springs near Freiburg im Breisgau in the Black Forest.",
+          "label": "contradicted",
+          "rationale": "Official source places its origin in the Giant Mountains in Czechia.",
+          "sources": [
+            "https://www.krkonose.eu/en/pramen-labe"
+          ]
+        },
+        {
+          "claim_id": "s43-a02",
+          "sample_id": 43,
+          "entity_id": "q3442",
+          "entity": "Elbe River",
+          "source_statement": "The Elbe begins at the Elbe Springs near Freiburg im Breisgau in the Black Forest, where several narrow headwater streams merge.",
+          "claim": "Several narrow headwater streams merge at the Elbe source.",
+          "label": "insufficient_evidence",
+          "rationale": "The supplied source does not establish this exact hydrological configuration; wrong location does not independently refute it.",
+          "sources": [
+            "https://www.krkonose.eu/en/pramen-labe"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q8702",
+      "entity": "Compression",
+      "assertion_index": 1,
+      "statement": "Smaller files use less storage space and require less bandwidth when transferred between devices.",
+      "sample_id": 44,
+      "verdict": "true",
+      "supported_content": "Smaller files require less storage and less data transfer/bandwidth; this is a generic but correct statement.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://ibm-messaging.github.io/mqperf/MQforZOS_ChannelCompression_v1.1.pdf"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s44-a01",
+          "sample_id": 44,
+          "entity_id": "q8702",
+          "entity": "Compression",
+          "source_statement": "Smaller files use less storage space and require less bandwidth when transferred between devices.",
+          "claim": "Smaller files use less storage space.",
+          "label": "supported",
+          "rationale": "Compression reference; generic truth retained in an unbiased sample.",
+          "sources": [
+            "https://ibm-messaging.github.io/mqperf/MQforZOS_ChannelCompression_v1.1.pdf"
+          ]
+        },
+        {
+          "claim_id": "s44-a02",
+          "sample_id": 44,
+          "entity_id": "q8702",
+          "entity": "Compression",
+          "source_statement": "Smaller files use less storage space and require less bandwidth when transferred between devices.",
+          "claim": "Transferring smaller files requires less bandwidth.",
+          "label": "supported",
+          "rationale": "Interpreted as less transfer data at comparable conditions, not a lower instantaneous rate in every network.",
+          "sources": [
+            "https://ibm-messaging.github.io/mqperf/MQforZOS_ChannelCompression_v1.1.pdf"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q1097",
+      "entity": "Code pénal",
+      "assertion_index": 10,
+      "statement": "Les poursuites peuvent être engagées par le parquet ou, dans certains cas, par la victime.",
+      "sample_id": 45,
+      "verdict": "true",
+      "supported_content": "French criminal procedure allows the public prosecutor, and under specified conditions the injured party, to initiate proceedings.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000024496929/2026-07-31"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s45-a01",
+          "sample_id": 45,
+          "entity_id": "q1097",
+          "entity": "Code pénal",
+          "source_statement": "Les poursuites peuvent être engagées par le parquet ou, dans certains cas, par la victime.",
+          "claim": "The public prosecutor can initiate French criminal proceedings.",
+          "label": "supported",
+          "rationale": "Code of Criminal Procedure.",
+          "sources": [
+            "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000024496929/2026-07-31"
+          ]
+        },
+        {
+          "claim_id": "s45-a02",
+          "sample_id": 45,
+          "entity_id": "q1097",
+          "entity": "Code pénal",
+          "source_statement": "Les poursuites peuvent être engagées par le parquet ou, dans certains cas, par la victime.",
+          "claim": "In specified cases the victim can initiate French criminal proceedings.",
+          "label": "supported",
+          "rationale": "Code of Criminal Procedure.",
+          "sources": [
+            "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000024496929/2026-07-31"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q10072",
+      "entity": "Douve",
+      "assertion_index": 6,
+      "statement": "5. Inside the mosquito, the parastes develop into infective larvee for transmission.",
+      "sample_id": 46,
+      "verdict": "true",
+      "supported_content": "In the stored transcription, parasites refers to the filarial parasites in the described life cycle; they develop into infective larvae in mosquitoes. The erroneous page title Douve is a separate identity problem, not silently used as a synonym for filaria.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www.who.int/en/news-room/fact-sheets/detail/lymphatic-filariasis/"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s46-a01",
+          "sample_id": 46,
+          "entity_id": "q10072",
+          "entity": "Douve",
+          "source_statement": "5. Inside the mosquito, the parastes develop into infective larvee for transmission.",
+          "claim": "The filarial parasites described in the stored context develop into infective larvae inside mosquitoes.",
+          "label": "supported",
+          "rationale": "WHO life cycle. This does not equate Douve (fluke) with filaria.",
+          "sources": [
+            "https://www.who.int/en/news-room/fact-sheets/detail/lymphatic-filariasis/"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q1472",
+      "entity": "Île de la Jussay",
+      "assertion_index": 0,
+      "statement": "L'Île de la Jussay est une petite île fluviale située sur la Loire, dans le département de l'Indre, en France.",
+      "sample_id": 47,
+      "verdict": "false",
+      "supported_content": "",
+      "incorrect_or_unresolved_content": "The Loire mainstem does not pass through the department of Indre. The stated island location is therefore false even though the island name itself is unresolved. Indre-et-Loire is a different department.",
+      "sources": [
+        "https://www.culture.gouv.fr/Media/medias-creation-rapide/Brochure-archeologie-DRAC-BFC_Loire-n-26.pdf"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s47-a01",
+          "sample_id": 47,
+          "entity_id": "q1472",
+          "entity": "Île de la Jussay",
+          "source_statement": "L'Île de la Jussay est une petite île fluviale située sur la Loire, dans le département de l'Indre, en France.",
+          "claim": "Île de la Jussay is a small river island.",
+          "label": "insufficient_evidence",
+          "rationale": "Feature identity unverified.",
+          "sources": [
+            "https://www.culture.gouv.fr/Media/medias-creation-rapide/Brochure-archeologie-DRAC-BFC_Loire-n-26.pdf"
+          ]
+        },
+        {
+          "claim_id": "s47-a02",
+          "sample_id": 47,
+          "entity_id": "q1472",
+          "entity": "Île de la Jussay",
+          "source_statement": "L'Île de la Jussay est une petite île fluviale située sur la Loire, dans le département de l'Indre, en France.",
+          "claim": "Île de la Jussay lies on the Loire.",
+          "label": "insufficient_evidence",
+          "rationale": "Feature identity unverified.",
+          "sources": [
+            "https://www.culture.gouv.fr/Media/medias-creation-rapide/Brochure-archeologie-DRAC-BFC_Loire-n-26.pdf"
+          ]
+        },
+        {
+          "claim_id": "s47-a03",
+          "sample_id": 47,
+          "entity_id": "q1472",
+          "entity": "Île de la Jussay",
+          "source_statement": "L'Île de la Jussay est une petite île fluviale située sur la Loire, dans le département de l'Indre, en France.",
+          "claim": "Île de la Jussay lies on the Loire in the department of Indre.",
+          "label": "contradicted",
+          "rationale": "The mainstem does not enter Indre; Indre-et-Loire is a different department. Retain the relational qualifier rather than making an unsupported Indre-only claim.",
+          "sources": [
+            "https://www.culture.gouv.fr/Media/medias-creation-rapide/Brochure-archeologie-DRAC-BFC_Loire-n-26.pdf"
+          ]
+        },
+        {
+          "claim_id": "s47-a04",
+          "sample_id": 47,
+          "entity_id": "q1472",
+          "entity": "Île de la Jussay",
+          "source_statement": "L'Île de la Jussay est une petite île fluviale située sur la Loire, dans le département de l'Indre, en France.",
+          "claim": "Île de la Jussay lies in France.",
+          "label": "insufficient_evidence",
+          "rationale": "Feature identity unverified.",
+          "sources": [
+            "https://www.culture.gouv.fr/Media/medias-creation-rapide/Brochure-archeologie-DRAC-BFC_Loire-n-26.pdf"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q1938",
+      "entity": "Abeno Harukas",
+      "assertion_index": 4,
+      "statement": "The 30th-floor Umeda Sky Observatory provides panoramic views of Osaka.",
+      "sample_id": 48,
+      "verdict": "mixed",
+      "supported_content": "The Umeda Sky observatory affords panoramic views of Osaka.",
+      "incorrect_or_unresolved_content": "The 30th-floor placement is wrong; Umeda's observatory is at the top (39th/40th floors and roof), and Abeno Harukas's is on floors 58-60.",
+      "sources": [
+        "https://www.abenoharukas-300.jp/en/observatory/guide.html"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s48-a01",
+          "sample_id": 48,
+          "entity_id": "q1938",
+          "entity": "Abeno Harukas",
+          "source_statement": "The 30th-floor Umeda Sky Observatory provides panoramic views of Osaka.",
+          "claim": "The Umeda Sky Observatory provides panoramic views of Osaka.",
+          "label": "supported",
+          "rationale": "Official observatory description.",
+          "sources": [
+            "https://www.skybldg.co.jp/en/observatory/",
+            "https://www.abenoharukas-300.jp/en/observatory/guide.html"
+          ]
+        },
+        {
+          "claim_id": "s48-a02",
+          "sample_id": 48,
+          "entity_id": "q1938",
+          "entity": "Abeno Harukas",
+          "source_statement": "The 30th-floor Umeda Sky Observatory provides panoramic views of Osaka.",
+          "claim": "The Umeda Sky Observatory is on the 30th floor.",
+          "label": "contradicted",
+          "rationale": "Its observatory is at the top, around floors 39–40 and roof.",
+          "sources": [
+            "https://www.skybldg.co.jp/en/observatory/",
+            "https://www.abenoharukas-300.jp/en/observatory/guide.html"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q7826",
+      "entity": "Chambre des députés",
+      "assertion_index": 13,
+      "statement": "À ne pas confondre : depuis 1958, la chambre basse s'appelle l'Assemblée nationale.",
+      "sample_id": 49,
+      "verdict": "true",
+      "supported_content": "The lower house is called Assemblee nationale throughout the Fifth Republic beginning in 1958. It already had that name in 1946; the sentence does not explicitly claim first adoption in 1958.",
+      "incorrect_or_unresolved_content": "",
+      "sources": [
+        "https://www.assemblee-nationale.fr/13/presidence/histoire.asp"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s49-a01",
+          "sample_id": 49,
+          "entity_id": "q7826",
+          "entity": "Chambre des députés",
+          "source_statement": "À ne pas confondre : depuis 1958, la chambre basse s'appelle l'Assemblée nationale.",
+          "claim": "France’s lower house has been called the Assemblée nationale since 1958.",
+          "label": "supported",
+          "rationale": "The statement holds during the Fifth Republic; it does not explicitly claim the name first appeared in 1958.",
+          "sources": [
+            "https://www.assemblee-nationale.fr/13/presidence/histoire.asp"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    },
+    {
+      "entity_id": "q1707",
+      "entity": "Royal Arms of France and Navarre",
+      "assertion_index": 1,
+      "statement": "The Royal Arms of Navarre combine gold chains and fleurs-de-lis in alternating quarters on a red field, representing the historic kingdom of Navarre.",
+      "sample_id": 50,
+      "verdict": "mixed",
+      "supported_content": "Navarre's arms have gold chains on a red field and represent the historic kingdom.",
+      "incorrect_or_unresolved_content": "They are not alternating quarters of chains and fleurs-de-lis; the lilies are the French arms in the combined heraldry.",
+      "sources": [
+        "https://www.navarra.es/es/gobierno-de-navarra/el-autogobierno"
+      ],
+      "atomic_claims": [
+        {
+          "claim_id": "s50-a01",
+          "sample_id": 50,
+          "entity_id": "q1707",
+          "entity": "Royal Arms of France and Navarre",
+          "source_statement": "The Royal Arms of Navarre combine gold chains and fleurs-de-lis in alternating quarters on a red field, representing the historic kingdom of Navarre.",
+          "claim": "Navarre’s royal arms contain gold chains on a red field.",
+          "label": "supported",
+          "rationale": "Official Navarre arms.",
+          "sources": [
+            "https://www.navarra.es/es/gobierno-de-navarra/el-autogobierno"
+          ]
+        },
+        {
+          "claim_id": "s50-a02",
+          "sample_id": 50,
+          "entity_id": "q1707",
+          "entity": "Royal Arms of France and Navarre",
+          "source_statement": "The Royal Arms of Navarre combine gold chains and fleurs-de-lis in alternating quarters on a red field, representing the historic kingdom of Navarre.",
+          "claim": "Navarre’s royal arms alternate chain and fleur-de-lis quarters.",
+          "label": "contradicted",
+          "rationale": "This conflates the combined French/Navarre arms with Navarre itself.",
+          "sources": [
+            "https://www.navarra.es/es/gobierno-de-navarra/el-autogobierno"
+          ]
+        },
+        {
+          "claim_id": "s50-a03",
+          "sample_id": 50,
+          "entity_id": "q1707",
+          "entity": "Royal Arms of France and Navarre",
+          "source_statement": "The Royal Arms of Navarre combine gold chains and fleurs-de-lis in alternating quarters on a red field, representing the historic kingdom of Navarre.",
+          "claim": "Navarre’s royal arms represent the historic Kingdom of Navarre.",
+          "label": "supported",
+          "rationale": "Official heraldic history.",
+          "sources": [
+            "https://www.navarra.es/es/gobierno-de-navarra/el-autogobierno"
+          ]
+        }
+      ],
+      "excluded_fragments": []
+    }
+  ]
+}

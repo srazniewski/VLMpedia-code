@@ -1,0 +1,86 @@
+[
+  {
+    "original_file": "colosseum-2026120701.png",
+    "original_sha256": "1e652d20dc19474cca1bf220a25403d7c98ed768a0ef085b1ec8b2870b9cf16c",
+    "original_bytes": 4059144,
+    "published_preview": "colosseum-2026120701.webp",
+    "published_preview_sha256": "43e3ae320649e67ae0965f0365837eab03567f313e8cec7184a81f16f99ce968"
+  },
+  {
+    "original_file": "colosseum-2026120702.png",
+    "original_sha256": "20cc2569bb447d9884a937b3e1d542f01dce62f29afb84dae06e92255ffa9100",
+    "original_bytes": 4707722,
+    "published_preview": "colosseum-2026120702.webp",
+    "published_preview_sha256": "192112f4da2114d36d6c9ff1e44852f7be6cd8270b6d8c4a0adf4075d9868509"
+  },
+  {
+    "original_file": "eagle-2026120701.png",
+    "original_sha256": "4eb05814802da18c88727241108ff3c26202399c183367c2cbf0f9929f0f79bc",
+    "original_bytes": 3124423,
+    "published_preview": "eagle-2026120701.webp",
+    "published_preview_sha256": "2b295670f0181fe97498d1d9a7eb64276433e4d1469fb32452e79d6cc92ac0bc"
+  },
+  {
+    "original_file": "eagle-2026120702.png",
+    "original_sha256": "904e73fa562f01b28743c787179feed749d91fc7bd703195f4c2237644d47750",
+    "original_bytes": 3372688,
+    "published_preview": "eagle-2026120702.webp",
+    "published_preview_sha256": "7fed36131e775c3d121816a205a1b5f466dff927da64832588977fd5a566f755"
+  },
+  {
+    "original_file": "france-2026120701.png",
+    "original_sha256": "de41eabe0e42f4b92b6b296830037a7040c99a15b3ad85bf296ef303717f0890",
+    "original_bytes": 4140860,
+    "published_preview": "france-2026120701.webp",
+    "published_preview_sha256": "664aa9bc954b647b38b1592815d2052326852cbf66d4fbed65160edb928febd8"
+  },
+  {
+    "original_file": "france-2026120702.png",
+    "original_sha256": "ab235cc0f9ce8236ef1ba30ee85c510466555b6904326e687943645bd2bd6937",
+    "original_bytes": 4124471,
+    "published_preview": "france-2026120702.webp",
+    "published_preview_sha256": "d2730ea4824d5d64013c1add6d52cac7e1f0d1f07906a406e685a476a8e29a06"
+  },
+  {
+    "original_file": "monaco-2026120701.png",
+    "original_sha256": "ae90992f2bb22a4b180edf4384b49159086dbe1ff2b8c089bd21ad7de86cf2a0",
+    "original_bytes": 3648695,
+    "published_preview": "monaco-2026120701.webp",
+    "published_preview_sha256": "0ca8099c86351ad23454d4a5a9fc2b9ffccafba5140b13c3372b636d8a0c438e"
+  },
+  {
+    "original_file": "monaco-2026120702.png",
+    "original_sha256": "cdca8e7fc776f4f5c023c9f051d02c46fcfae14660e6acc56e4205ae9c29691d",
+    "original_bytes": 3645853,
+    "published_preview": "monaco-2026120702.webp",
+    "published_preview_sha256": "f6771d54302f4147d39256b2789322628d2aa4204c8a8b94d907627dd99ec5df"
+  },
+  {
+    "original_file": "scotland-2026120701.png",
+    "original_sha256": "1ee488a92abdccf640d2dbc24300eb285b2bdf3833fa69fa6bd41a7d7f868928",
+    "original_bytes": 3818067,
+    "published_preview": "scotland-2026120701.webp",
+    "published_preview_sha256": "51a7fae669096d626a0c0e353093fd6b9f0a70d53ffeb7cc24e25cf2641d4412"
+  },
+  {
+    "original_file": "scotland-2026120702.png",
+    "original_sha256": "ae8e89dd5c2d8a501b422a39e431553796d61d516a09ca2c5fd85cb86bbf7d09",
+    "original_bytes": 4068967,
+    "published_preview": "scotland-2026120702.webp",
+    "published_preview_sha256": "4d51e1ff4a09ccfe4f15352c71bff1ae6b6abd464193ee081d602078317e206e"
+  },
+  {
+    "original_file": "switzerland-2026120701.png",
+    "original_sha256": "5be460859a498937eca75197d834220f63d3994269c0b302d41a24412af402c0",
+    "original_bytes": 3237022,
+    "published_preview": "switzerland-2026120701.webp",
+    "published_preview_sha256": "941944fa9cb4e95cf2e878036bf66c02b22b944f5697010c3e8f8e800553d5b9"
+  },
+  {
+    "original_file": "switzerland-2026120702.png",
+    "original_sha256": "5e710be2bb55c928a109073bc418e9fbb09fa45485acb94e1bd8f5bead154b92",
+    "original_bytes": 3380958,
+    "published_preview": "switzerland-2026120702.webp",
+    "published_preview_sha256": "e4e97a4e981f60fb7cc135a34096fb714416f3c29fa6db5828ece0f91eaab619"
+  }
+]

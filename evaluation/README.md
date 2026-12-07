@@ -1,5 +1,12 @@
 # Fixed random text audit
 
+**7 December revision:** The same sample now has a
+[claim-level reassessment](review-20261207/README.md): 113 atomic claims,
+69 supported, 28 contradicted, and 16 with insufficient evidence. The
+sentence-level results below are retained as historical annotations, not the
+paper's current estimate. The revision also releases a small text-versus-visual
+probe and the merged-poster provenance diagnosis.
+
 The 6 December 2026 snapshot contains 46,986 canonical entity labels, 10,000
 active infographics, and 75,985 stored statement records. The population counts
 caption-sentence occurrences, not deduplicated atomic facts. Archived duplicate

@@ -1,0 +1,45 @@
+{
+  "job": {
+    "id": "scotland-2026120701",
+    "subject": "national flag of Scotland",
+    "seed": 2026120701,
+    "prompt": "Create a clear, realistic illustration of national flag of Scotland, showing the whole subject. No text, captions, labels, legends, or infographic panels."
+  },
+  "request": {
+    "model": "black-forest-labs/flux-3-image-klein",
+    "prompt": "Create a clear, realistic illustration of national flag of Scotland, showing the whole subject. No text, captions, labels, legends, or infographic panels.",
+    "resolution": "1.5K",
+    "aspect_ratio": "4:3",
+    "seed": 2026120701,
+    "n": 1,
+    "output_format": "png",
+    "response_format": "b64_json",
+    "provider": {
+      "only": [
+        "black-forest-labs"
+      ],
+      "allow_fallbacks": false
+    }
+  },
+  "usage": {
+    "prompt_tokens": 39,
+    "completion_tokens": 4175,
+    "total_tokens": 4214,
+    "cost": 0.011,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.011,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0.011
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 4175
+    }
+  },
+  "elapsed": 14.023762464523315,
+  "sha256": "1ee488a92abdccf640d2dbc24300eb285b2bdf3833fa69fa6bd41a7d7f868928"
+}

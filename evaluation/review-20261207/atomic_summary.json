@@ -1,0 +1,31 @@
+{
+  "sampled_statement_occurrences": 50,
+  "sampling_seed": 20261206,
+  "population_statements": 75985,
+  "atomic_claims": 113,
+  "labels": {
+    "contradicted": 28,
+    "supported": 69,
+    "insufficient_evidence": 16
+  },
+  "supported_fraction_all_atoms": 0.6106194690265486,
+  "supported_fraction_resolved_atoms": 0.711340206185567,
+  "macro_supported_fraction": 0.6045675413022352,
+  "statements_with_atoms": 49,
+  "excluded_fragments": {
+    "13": [
+      "whio lacer telinea uobs: uninterpretable connective; readable tetrapod claim retained"
+    ],
+    "33": [
+      "tie telegraphy, and steam power to unioralecter la e and communication between continents: no recoverable complete relation"
+    ],
+    "34": [
+      "[illegible] Jerusalem: missing predicate"
+    ],
+    "36": [
+      "No authoritative entry found: undefined search-status fragment, no world-factual proposition"
+    ]
+  },
+  "uncertainty_unit": "50 parent statements, not independent atoms",
+  "method": "Single-analyst, source-backed atomic audit inspired by FActScore, VeriScore and VeriFact; not an execution of their official implementations; no recall claim."
+}

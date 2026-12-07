@@ -1,0 +1,45 @@
+{
+  "job": {
+    "id": "monaco-2026120701",
+    "subject": "national flag of Monaco",
+    "seed": 2026120701,
+    "prompt": "Create a clear, realistic illustration of national flag of Monaco, showing the whole subject. No text, captions, labels, legends, or infographic panels."
+  },
+  "request": {
+    "model": "black-forest-labs/flux-3-image-klein",
+    "prompt": "Create a clear, realistic illustration of national flag of Monaco, showing the whole subject. No text, captions, labels, legends, or infographic panels.",
+    "resolution": "1.5K",
+    "aspect_ratio": "4:3",
+    "seed": 2026120701,
+    "n": 1,
+    "output_format": "png",
+    "response_format": "b64_json",
+    "provider": {
+      "only": [
+        "black-forest-labs"
+      ],
+      "allow_fallbacks": false
+    }
+  },
+  "usage": {
+    "prompt_tokens": 38,
+    "completion_tokens": 4175,
+    "total_tokens": 4213,
+    "cost": 0.011,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.011,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0.011
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 4175
+    }
+  },
+  "elapsed": 14.230530500411987,
+  "sha256": "ae90992f2bb22a4b180edf4384b49159086dbe1ff2b8c089bd21ad7de86cf2a0"
+}

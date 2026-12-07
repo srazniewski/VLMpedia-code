@@ -1,0 +1,206 @@
+{
+  "summary": {
+    "depths": {
+      "0": {
+        "labels": 1,
+        "images": 1,
+        "unknown": 0,
+        "stored_assertions": 0,
+        "exported_statements": 13
+      },
+      "1": {
+        "labels": 10,
+        "images": 10,
+        "unknown": 0,
+        "stored_assertions": 0,
+        "exported_statements": 111
+      },
+      "2": {
+        "labels": 99,
+        "images": 98,
+        "unknown": 6,
+        "stored_assertions": 0,
+        "exported_statements": 954
+      },
+      "3": {
+        "labels": 817,
+        "images": 796,
+        "unknown": 74,
+        "stored_assertions": 4177,
+        "exported_statements": 6691
+      },
+      "4": {
+        "labels": 5398,
+        "images": 5362,
+        "unknown": 388,
+        "stored_assertions": 40328,
+        "exported_statements": 40328
+      },
+      "5": {
+        "labels": 25246,
+        "images": 3733,
+        "unknown": 250,
+        "stored_assertions": 27888,
+        "exported_statements": 27888
+      },
+      "6": {
+        "labels": 15415
+      }
+    },
+    "four_digit_year_like_captions": 10669,
+    "caption_population": 75985,
+    "caveat": "A lexical count, not a classifier of historical facts: numbers matching 1000–2099 can be non-years. Examples supplied for inspection. Depth counts use current canonical discovery depth, not a causal depth experiment."
+  },
+  "examples": [
+    {
+      "id": "q0000",
+      "statement_index": 1,
+      "statement": "Versailles Palace served as the principal royal residence from 1682 until 1789."
+    },
+    {
+      "id": "q0000",
+      "statement_index": 2,
+      "statement": "The Eiffel Tower was completed in 1889 and rises 324 metres above the city."
+    },
+    {
+      "id": "q0000",
+      "statement_index": 11,
+      "statement": "French became the official language of governmenl in 1539."
+    },
+    {
+      "id": "q0000",
+      "statement_index": 12,
+      "statement": "Paris hosted the Summer Iter umpic Games in 1900, 1924, and 2024."
+    },
+    {
+      "id": "q0001",
+      "statement_index": 0,
+      "statement": "The original lead covered spino was destroyer ting ha) of 15 April 2019."
+    },
+    {
+      "id": "q0001",
+      "statement_index": 10,
+      "statement": "Current status: Restoration and reconstruction are underway after the 2019 fire."
+    },
+    {
+      "id": "q0004",
+      "statement_index": 0,
+      "statement": "Construction began under Gustave Eiffel's supervision for the 1889 Exposition Universelle."
+    },
+    {
+      "id": "q0007",
+      "statement_index": 3,
+      "statement": "Claude Fauchet publie en 1559 son Traité de l'usage de la la bonne grammaire."
+    },
+    {
+      "id": "q0007",
+      "statement_index": 4,
+      "statement": "L'ordonnance de Villers-Cotterêts, promulguée par François Ie en 1539, impose le français aux documents officiels."
+    },
+    {
+      "id": "q0008",
+      "statement_index": 3,
+      "statement": "1794 — Construction began under the direction of architect Mateus Vicente de Oliveira."
+    },
+    {
+      "id": "q0008",
+      "statement_index": 4,
+      "statement": "1817 — The arch was completed during the reign of King João VI."
+    },
+    {
+      "id": "q0008",
+      "statement_index": 5,
+      "statement": "1856 — The name Arc de trivas adopted for the monument."
+    },
+    {
+      "id": "q0009",
+      "statement_index": 3,
+      "statement": "The present boulevard was designed by Gabriel Davioud and built between 1854 and 1862 as part of Napoleon Japeen III's transformation of Paris."
+    },
+    {
+      "id": "q0012",
+      "statement_index": 4,
+      "statement": "Construction began in 1972 and the complet com[illegible] ofcer opened on April 3, 1993."
+    },
+    {
+      "id": "q0012",
+      "statement_index": 5,
+      "statement": "The North Tower was destroyed during the September 11 attacks in 2001."
+    },
+    {
+      "id": "q0013",
+      "statement_index": 0,
+      "statement": "Born in 1586 at Sully-sur-Loire, he was named Maurice de Sully after his birthplace."
+    },
+    {
+      "id": "q0013",
+      "statement_index": 1,
+      "statement": "In 1578, he became Bish9 p of Paris, a position that gave him authority over the city's churches and close close access to royal affairs."
+    },
+    {
+      "id": "q0013",
+      "statement_index": 2,
+      "statement": "Sully served as chief minister under King Henry IV of France, helping organize royal finances and supporting the Edict of Nantes in 1598."
+    },
+    {
+      "id": "q0013",
+      "statement_index": 3,
+      "statement": "After Henry IV's assassination in 1610, Sully lost political favor and resigned his ministry in 1611, remaining active in ecclesiastical life."
+    },
+    {
+      "id": "q0013",
+      "statement_index": 5,
+      "statement": "Maurice de Sully was a powerful French cleric and statesman who served as Bishop of Paris from 1578 to 1641."
+    },
+    {
+      "id": "q0013",
+      "statement_index": 6,
+      "statement": "Maurice de Sully died on 23 May 1641 in Paris and was buried in the Cathedral of Notre-Dame de Paris."
+    },
+    {
+      "id": "q0014",
+      "statement_index": 0,
+      "statement": "Born on 1 August 1769 at Ajaccio, Corsica, Napoleon was the son of Carlo Buonrar Buo[illegible] a[illegible]a Ramoblo"
+    },
+    {
+      "id": "q0014",
+      "statement_index": 1,
+      "statement": "He entered the French artillery corps in 1785 and rose rapidly through military service during the French Revolutionary Wars,"
+    },
+    {
+      "id": "q0014",
+      "statement_index": 2,
+      "statement": "His successful Italian Campaign began in 1796, bringing him fame across Europe and leading ding to the Egyptian Expenition of 1798-1799."
+    },
+    {
+      "id": "q0014",
+      "statement_index": 3,
+      "statement": "The coup d'etat of 18 Brumaire brought Napoleon to power as First Consul in November 1799."
+    },
+    {
+      "id": "q0014",
+      "statement_index": 4,
+      "statement": "Napoleon Bonaparte was a Corsican French military officer who became First Consul of France in 1799 and Emperor of the French from 1804 to 1815."
+    },
+    {
+      "id": "q0014",
+      "statement_index": 5,
+      "statement": "Napoleon crowned himself Emperor of the French ds Ercuoooon 2 December 1804 in Notre-Dame Cathedral, Paris."
+    },
+    {
+      "id": "q0014",
+      "statement_index": 6,
+      "statement": "The Code Civil, enacted in 1804, reorganized French civil law and influenced legal systems around the world."
+    },
+    {
+      "id": "q0014",
+      "statement_index": 7,
+      "statement": "After the Battle of Waterloo in June 1815, he abdicated and spent his final years in exile on Saint Helena."
+    },
+    {
+      "id": "q0014",
+      "statement_index": 8,
+      "statement": "Napoleon died on 5 May 1821 at Longwood House, Saint Helena, at age 40; his remains were transferred to the Arc de Triomphe in 1840."
+    }
+  ]
+}
