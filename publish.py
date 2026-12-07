@@ -56,7 +56,7 @@ def publish(site,stats,chunk_mib=16):
             pathfile=Path(f.name);f.write(b'\0'.join(p.encode('utf-8') for p in batch)+b'\0')
         try:command(git+['add','--pathspec-from-file='+str(pathfile),'--pathspec-file-nul'])
         finally:pathfile.unlink()
-        command(git+['commit','-m',f'Preload VLMpedia collection: batch {i}/{len(batches)}'])
+        command(git+['commit','-m',f'Preload T2Ipedia collection: batch {i}/{len(batches)}'])
         print(f'Uploading batch {i}/{len(batches)} ({len(batch)} files)',flush=True)
         push();print(f'Uploaded batch {i}/{len(batches)}',flush=True)
     # All objects are now on the non-publishing branch. Updating main transfers
@@ -66,14 +66,14 @@ def publish(site,stats,chunk_mib=16):
     print('PUSHED FINAL CATALOG '+sha,flush=True)
     triggered=False
     for i in range(150):
-        build=json.loads(command(['gh','api','repos/srazniewski/VLMpedia/pages/builds/latest']))
+        build=json.loads(command(['gh','api','repos/srazniewski/T2Ipedia/pages/builds/latest']))
         if build.get('commit')==sha and build.get('status')=='built':break
         if build.get('commit')==sha and build.get('status')=='errored':raise RuntimeError('Pages build failed: '+str(build.get('error')))
         if i>=6 and build.get('commit')!=sha and not triggered:
-            command(['gh','api','repos/srazniewski/VLMpedia/pages/builds','--method','POST']);triggered=True
+            command(['gh','api','repos/srazniewski/T2Ipedia/pages/builds','--method','POST']);triggered=True
         time.sleep(5)
     else:raise RuntimeError('Pages deployment monitoring timed out')
-    url='https://srazniewski.github.io/VLMpedia/'
+    url='https://srazniewski.github.io/T2Ipedia/'
     with urllib.request.urlopen(url+'data/catalog.json?revision='+sha,timeout=120) as r:live=json.load(r)
     if live['stats']!=stats:raise RuntimeError('Live catalog differs from local catalog')
     return {'commit':sha,'url':url,'verified':True}

@@ -6,7 +6,7 @@ are normalized; OCR-only typo tolerance is bounded and does not merge entities.
 """
 from pathlib import Path
 import os,sys,json,re,unicodedata,difflib,collections,time,concurrent.futures,threading,hashlib
-HERE=Path(os.environ.get('VLMPEDIA_SITE',str(Path(__file__).resolve().parents[2]/'VLMpedia'))).resolve()
+HERE=Path(os.environ.get('VLMPEDIA_SITE',str(Path(__file__).resolve().parents[2]/('VLMpedia' if (Path(__file__).resolve().parents[2]/'VLMpedia').exists() else 'T2Ipedia')))).resolve()
 TOOLS=HERE/'.cache/ocr-tools'
 if TOOLS.exists():sys.path.insert(0,str(TOOLS))
 os.environ.setdefault('OMP_NUM_THREADS','2')

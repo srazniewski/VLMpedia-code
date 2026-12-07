@@ -7,7 +7,7 @@ ocr.py; this exporter also works before OCR finishes, with empty hotspot lists.
 from pathlib import Path
 import json,sys,collections,concurrent.futures,urllib.request,io
 from PIL import Image
-HERE=Path(os.environ.get('VLMPEDIA_SITE',str(Path(__file__).resolve().parents[2]/'VLMpedia'))).resolve()
+HERE=Path(os.environ.get('VLMPEDIA_SITE',str(Path(__file__).resolve().parents[2]/('VLMpedia' if (Path(__file__).resolve().parents[2]/'VLMpedia').exists() else 'T2Ipedia')))).resolve()
 LAB=Path(sys.argv[1]) if len(sys.argv)>1 else HERE.parent/'work/infographic_queue_crawl'
 state=json.loads((LAB/'state.json').read_text(encoding='utf-8'));nodes=state['nodes'];ids={n['id'] for n in nodes}
 geos=json.loads((HERE/'data/geolocations.json').read_text(encoding='utf-8'))
@@ -77,7 +77,7 @@ for n in nodes:
     (HERE/'data/entities'/(ident+'.json')).write_text(json.dumps(detail,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 stats={'entities':len(nodes),'images':sum(has_images.values()),'hotspots':hotspots,'imagesWithHotspots':with_boxes,'geo':dict(collections.Counter(g['kind'] for g in geos.values())),'mentionEdges':sum(len(v) for v in incoming.values())}
 stats['statements']=statement_count
-(HERE/'data/catalog.json').write_text(json.dumps({'title':'VLMpedia','seed':'Paris','model':'black-forest-labs/flux-3-image-klein','scope':'Full recursive collection, including unexpanded frontier entities','stats':stats,'entities':catalog,'redirects':state.get('redirects',{})},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+(HERE/'data/catalog.json').write_text(json.dumps({'title':'T2Ipedia','seed':'Paris','model':'black-forest-labs/flux-3-image-klein','scope':'Full recursive collection, including unexpanded frontier entities','stats':stats,'entities':catalog,'redirects':state.get('redirects',{})},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 # Keep only matching pilot assertions from the existing offline extraction.
 sample=HERE.parent/'work/acl_short/data/assertion_sample.json'
 if sample.exists():(HERE/'data/assertion_sample.json').write_bytes(sample.read_bytes())

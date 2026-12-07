@@ -2,7 +2,7 @@ import os
 """Structural checks for static data, OCR links and published assets."""
 from pathlib import Path
 import json,re,math
-HERE=Path(os.environ.get('VLMPEDIA_SITE',str(Path(__file__).resolve().parents[2]/'VLMpedia'))).resolve()
+HERE=Path(os.environ.get('VLMPEDIA_SITE',str(Path(__file__).resolve().parents[2]/('VLMpedia' if (Path(__file__).resolve().parents[2]/'VLMpedia').exists() else 'T2Ipedia')))).resolve()
 c=json.loads((HERE/'data/catalog.json').read_text(encoding='utf-8'));entities=c['entities'];ids={e['id'] for e in entities}
 assert len(entities)>0 and len(ids)==len(entities)
 count=0;images=0

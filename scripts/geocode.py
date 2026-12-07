@@ -8,10 +8,10 @@ tagged as context positions rather than claimed entity locations.
 """
 import json,re,time,urllib.request,urllib.parse,concurrent.futures,collections,sys,hashlib
 from pathlib import Path
-HERE=Path(os.environ.get('VLMPEDIA_SITE',str(Path(__file__).resolve().parents[2]/'VLMpedia'))).resolve()
+HERE=Path(os.environ.get('VLMPEDIA_SITE',str(Path(__file__).resolve().parents[2]/('VLMpedia' if (Path(__file__).resolve().parents[2]/'VLMpedia').exists() else 'T2Ipedia')))).resolve()
 STATE=Path(sys.argv[1]) if len(sys.argv)>1 else HERE.parent/'work/infographic_queue_crawl/state.json'
 CACHE=HERE/'.cache/geocoding';CACHE.mkdir(parents=True,exist_ok=True)
-UA='VLMpedia/0.1 (research atlas; https://github.com/srazniewski/VLMpedia)'
+UA='T2Ipedia/0.1 (research atlas; https://github.com/srazniewski/VLMpedia)'
 def request(base,args,key):
     # Content-keyed batches remain valid as the frontier grows.
     digest=hashlib.sha256(json.dumps([base,args],sort_keys=True).encode()).hexdigest()[:20]

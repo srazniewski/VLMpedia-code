@@ -1,12 +1,12 @@
-# VLMpedia generation pipeline
+# T2Ipedia generation pipeline
 
-One generic VLM infographic per entity; literal caption/name extraction;
+One generic T2I model infographic per entity; literal caption/name extraction;
 FIFO recursion; local OCR for clickable names; naive Wikipedia/Wikidata
-geolocation; static export for https://srazniewski.github.io/VLMpedia/.
+geolocation; static export for https://srazniewski.github.io/T2Ipedia/.
 
 This repository contains code, not API credentials, generated images, or the
 private working dataset. The website source and published data live separately
-at https://github.com/srazniewski/VLMpedia.
+at https://github.com/srazniewski/T2Ipedia.
 
 ## Run
 
@@ -80,7 +80,7 @@ limit; originals are not altered.
 elicitation, final export/checks, and optional GitHub Pages publication:
 
 ```
-python pipeline.py --data /path/to/data --site /path/to/VLMpedia --run-id unique-allocation-name --budget 130 --target 10000 --workers 32 --publish
+python pipeline.py --data /path/to/data --site /path/to/T2Ipedia --run-id unique-allocation-name --budget 130 --target 10000 --workers 32 --publish
 ```
 
 `--publish` uploads changes in pushes of at most 16 MiB on a preload branch,
